@@ -62,11 +62,13 @@ export class Analytics {
   private enabled: boolean;
   private pageStartTime: number = Date.now();
   private currentPath: string = '';
+  /** Settles once the visit has been started, so the first page view is counted against it. */
+  private ready: Promise<void>;
 
   constructor() {
     this.sessionId = getSessionId();
     this.enabled = isAnalyticsEnabled();
-    this.initializeSession();
+    this.ready = this.initializeSession().catch(() => undefined);
   }
 
   private async initializeSession() {
@@ -86,17 +88,15 @@ export class Analytics {
 
   private async createOrUpdateSession(data: SessionData) {
     try {
-      const { error } = await supabase.from('analytics_sessions').upsert({
-        session_id: data.session_id,
-        user_id: this.userId,
-        entry_page: data.entry_page,
-        referrer: data.referrer,
-        device_type: data.device_type,
-        browser: data.browser,
-        last_seen: new Date().toISOString(),
-      }, {
-        onConflict: 'session_id',
-        ignoreDuplicates: false
+      // Starts the visit. Asking again for the same visit does nothing, and the
+      // database keeps its "last seen" time and page count up to date itself.
+      // (Visitors can only add to the visit records, never read or change them.)
+      const { error } = await supabase.rpc('start_visit', {
+        p_session_id: data.session_id,
+        p_entry_page: data.entry_page,
+        p_referrer: data.referrer ?? null,
+        p_device_type: data.device_type,
+        p_browser: data.browser,
       });
 
       if (error) {
@@ -109,6 +109,7 @@ export class Analytics {
 
   async trackPageView(data: PageViewData) {
     if (!this.enabled) return;
+    await this.ready;
 
     if (this.currentPath && this.currentPath !== data.page_path) {
       const duration = Math.floor((Date.now() - this.pageStartTime) / 1000);
@@ -145,6 +146,7 @@ export class Analytics {
 
   async trackEvent(data: EventData) {
     if (!this.enabled) return;
+    await this.ready;
 
     try {
       await supabase.from('analytics_events').insert({

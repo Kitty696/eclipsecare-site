@@ -38,10 +38,15 @@ The participant portal, the message forms and the cookie-consent log use Supabas
 `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to be set. The public pages do not depend on
 Supabase: they still load if it is unavailable, and a form that cannot save offers email instead.
 
-The database needs the two 2026 scripts in `supabase/migrations/` run once, in date order, in
-the Supabase SQL Editor. `ADMIN_SETUP.md` has the steps, how to make an account an admin, and
-the sign-in settings the portal relies on. The scripts dated 2025 are the earlier history and
-do not need running again.
+The database is one Supabase project of its own (`eclipsecare`, Sydney region). Everything in it
+is created by a single script, `supabase/migrations/20261207120000_eclipsecare_database.sql`,
+pasted into the Supabase SQL Editor. `ADMIN_SETUP.md` has the steps, how to make an account an
+admin, and the sign-in and email settings the portal relies on.
+
+The script gives the website the least access that still works: a visitor who is not signed in
+can only add rows (a message, a cookie choice, a page view), a participant can reach only their
+own rows, and nothing can be read without signing in. If the site needs a new table or column,
+add it to that script together with its rule and its permission, then run the script again.
 
 ## The portal and admin area
 
@@ -118,8 +123,7 @@ unused files out of it.
 
 ## Messages from the website
 
-The message, referral and feedback forms save to the `enquiries` table in Supabase
-(`supabase/migrations/20261206120000_create_enquiries.sql`). Messages show up in the admin area
+The message, referral and feedback forms save to the `enquiries` table in Supabase. Messages show up in the admin area
 under "Website enquiries". Anyone can send a message; only admins can read them.
 
 If saving fails, the visitor is shown their message ready to send by email instead, so an
@@ -159,4 +163,5 @@ enquiry is never silently lost.
 
 The articles, the old home-page video and the stock photos that were taken off the website are
 not kept here. They are in the earlier private repository (`New_Website`), under `archive/`,
-together with the full history of the previous site.
+together with the full history of the previous site. The database scripts written for the
+earlier, Bolt-made database are there too; that database is no longer used.

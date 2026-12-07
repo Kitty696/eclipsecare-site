@@ -5,14 +5,13 @@ participants' requests, and see participants' details and documents.
 
 ## 1. Set up the database (once)
 
-In the Supabase dashboard open **SQL Editor**, and run these two scripts in this order
-(paste the whole file, press **Run**). Both are safe to run again.
+The website uses its own Supabase project, called `eclipsecare`, in the Sydney region.
 
-1. `supabase/migrations/20261206120000_create_enquiries.sql` adds the table the website's forms
-   save to.
-2. `supabase/migrations/20261207090000_portal_access_rules.sql` sets who can see what in the
-   portal, creates the private storage for uploaded documents, and makes sure admin rights
-   cannot be changed from the website.
+In the Supabase dashboard open **SQL Editor**, paste the whole of
+`supabase/migrations/20261207120000_eclipsecare_database.sql` and press **Run**. It creates every
+table the website uses, the rules for who can see what, and the private storage for uploaded
+documents. It is safe to run again, and running it again is also how to put the rules back if
+one is ever changed by mistake.
 
 ## 2. Make an account an admin
 
@@ -58,8 +57,13 @@ Keep the list short. An admin can read every participant's details, requests and
 - **Authentication → URL Configuration.** Site URL: `https://eclipsecare.com.au`. Under Redirect
   URLs add `https://eclipsecare.com.au/reset-password` and `https://eclipsecare.com.au/portal`.
   Without the first, the link in a "forgotten password" email will not open the right page.
+- **Authentication → Emails → SMTP settings.** Supabase's built-in email sender only delivers to
+  the people who can sign in to the Supabase dashboard, and only a couple of messages an hour.
+  Until a real sender is connected here (for example the Google Workspace mailbox, or a service
+  such as Resend), participants will not receive the "confirm your email" or "reset your
+  password" messages, so they cannot finish creating an account.
 - **Email confirmation** can be on or off. With it on, a new person is told to check their email
-  before they can sign in.
+  before they can sign in. Leave it on once a sender is connected.
 - The website needs `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` set where it is built
   (see the README).
 
@@ -77,6 +81,8 @@ Keep the list short. An admin can read every participant's details, requests and
 - **"Go to admin" does not show.** The account is not an admin yet (step 2), or it needs to sign
   out and in again.
 - **A red note on the Overview says something could not be loaded.** A table or rule is missing.
-  Run the two scripts in step 1 again.
-- **A document will not open or upload.** The storage for documents is missing. Run script 2 in
-  step 1 again.
+  Run the script in step 1 again.
+- **A document will not open or upload.** The storage for documents is missing. Run the script
+  in step 1 again.
+- **Someone says the confirmation or reset email never arrived.** No email sender is connected
+  yet (step 4), or the message is in their junk folder.
