@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /portal
+Disallow: /admin
+Disallow: /login
+Disallow: /signup
+Disallow: /analytics
+
+Sitemap: https://eclipsecare.com.au/sitemap.xml

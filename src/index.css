@@ -1,0 +1,607 @@
+@import '@fontsource-variable/lexend/wght.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    /* 17px base: body copy stays comfortably readable for low-vision readers. */
+    font-size: 106.25%;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6.5rem;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-gray-800 antialiased;
+    font-family: theme('fontFamily.sans');
+    line-height: 1.6;
+    font-feature-settings: 'kern';
+  }
+
+  /* Headings take their colour from their surroundings, so they stay
+     readable on both light and dark sections. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl;
+  }
+
+  h2 {
+    @apply text-2xl md:text-3xl;
+  }
+
+  h3 {
+    @apply text-xl;
+  }
+
+  h4 {
+    @apply text-lg;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  /* One focus style everywhere: a thick amber ring that shows on navy and on white. */
+  :focus-visible {
+    outline: 3px solid theme('colors.accent.400');
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: theme('colors.primary.200');
+    color: theme('colors.gray.900');
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Layout */
+  .page-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .measure {
+    max-width: 68ch;
+  }
+
+  /* Buttons: 48px tall minimum so they are easy to hit. */
+  .btn {
+    @apply inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-lg px-6 py-3 text-center text-base font-semibold leading-tight transition-colors duration-150;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-700 text-white hover:bg-primary-800;
+  }
+
+  .btn-secondary {
+    @apply btn border-2 border-primary-700 bg-white text-primary-800 hover:bg-primary-50;
+  }
+
+  .btn-accent {
+    @apply btn bg-accent-400 text-gray-900 hover:bg-accent-300;
+  }
+
+  .btn-on-dark {
+    @apply btn border-2 border-white/70 text-white hover:bg-white/10;
+  }
+
+  .btn-outline {
+    @apply btn-secondary;
+  }
+
+  /* Links */
+  .link {
+    @apply font-semibold text-primary-700 underline decoration-primary-300 decoration-2 hover:text-primary-900 hover:decoration-primary-700;
+  }
+
+  .link-primary {
+    @apply link;
+  }
+
+  .nav-link {
+    @apply rounded-lg px-3 py-2.5 text-[0.95rem] font-semibold text-gray-700 transition-colors duration-150 hover:bg-primary-50 hover:text-primary-900;
+  }
+
+  /* Surfaces */
+  .card {
+    @apply rounded-lg border border-gray-200 bg-white;
+  }
+
+  .tile {
+    @apply block rounded-lg border border-gray-200 bg-white p-6 transition-colors duration-150 hover:border-primary-500;
+  }
+
+  .panel {
+    @apply rounded-lg bg-primary-50 p-6 sm:p-8;
+  }
+
+  .callout {
+    @apply rounded-lg border-l-4 border-primary-600 bg-primary-50 p-5;
+  }
+
+  .callout-urgent {
+    @apply rounded-lg border-l-4 border-error-600 bg-error-50 p-5;
+  }
+
+  /* Labels */
+  .badge {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-sm font-semibold;
+  }
+
+  .badge-primary {
+    @apply bg-primary-100 text-primary-800;
+  }
+
+  .badge-success {
+    @apply bg-success-100 text-success-800;
+  }
+
+  .badge-warning {
+    @apply bg-accent-100 text-accent-800;
+  }
+
+  .badge-error {
+    @apply bg-error-100 text-error-800;
+  }
+
+  /* Forms */
+  .input-field {
+    @apply min-h-[3rem] w-full rounded-lg border border-gray-400 bg-white px-4 py-3 text-base text-gray-900 placeholder:text-gray-500 focus:border-primary-700;
+  }
+
+  .field-label {
+    @apply mb-1.5 block font-semibold text-gray-900;
+  }
+
+  .field-hint {
+    @apply mb-1.5 block text-sm text-gray-600;
+  }
+
+  .field-error {
+    @apply mt-1.5 block text-sm font-semibold text-error-700;
+  }
+
+  /* A choice shown as a large tappable chip (radio or checkbox inside a label). */
+  .choice {
+    @apply flex min-h-[3rem] cursor-pointer items-center gap-2.5 rounded-lg border border-gray-400 bg-white px-4 py-2.5 text-gray-900 transition-colors duration-150 hover:border-primary-700;
+  }
+
+  .choice:has(input:checked) {
+    @apply border-primary-700 bg-primary-50 font-semibold;
+  }
+
+  .choice:has(input:focus-visible) {
+    outline: 3px solid theme('colors.accent.400');
+    outline-offset: 2px;
+  }
+
+  .choice input {
+    @apply h-5 w-5 flex-shrink-0 accent-primary-700;
+    outline: none;
+  }
+
+  /* Section headings used on the rebuilt pages */
+  .section-heading {
+    @apply text-3xl font-bold text-gray-900 md:text-4xl;
+  }
+
+  .section-intro {
+    @apply mt-4 max-w-measure text-lg text-gray-700;
+  }
+
+  .section-subheading {
+    @apply section-intro;
+  }
+
+  /* Facts set as a definition list (registration details, contact details). */
+  .fact-list {
+    @apply divide-y divide-gray-200 border-y border-gray-200;
+  }
+
+  .fact-list > div {
+    @apply grid gap-1 py-4 sm:grid-cols-[14rem_1fr] sm:gap-6;
+  }
+
+  .fact-list dt {
+    @apply font-semibold text-gray-600;
+  }
+
+  .fact-list dd {
+    @apply text-gray-900;
+  }
+
+  /* Skip link for keyboard and screen-reader users. */
+  .skip-link {
+    @apply sr-only rounded-lg bg-accent-400 px-4 py-3 font-semibold text-gray-900;
+  }
+
+  .skip-link:focus {
+    @apply not-sr-only fixed left-4 top-4 z-[100];
+  }
+}
+
+/* Long-form reading: policy pages. */
+.prose-page {
+  max-width: 46rem;
+}
+
+.prose-page h2 {
+  @apply mt-12 text-2xl font-bold text-gray-900 md:text-3xl;
+}
+
+.prose-page h3 {
+  @apply mt-8 text-xl font-bold text-gray-900;
+}
+
+.prose-page p,
+.prose-page ul,
+.prose-page ol {
+  @apply mt-4 text-gray-800;
+  line-height: 1.7;
+}
+
+.prose-page ul {
+  @apply list-disc space-y-2 pl-6 marker:text-primary-500;
+}
+
+.prose-page ol {
+  @apply list-decimal space-y-2 pl-6 marker:font-semibold marker:text-primary-700;
+}
+
+.prose-page a {
+  @apply font-semibold text-primary-700 underline decoration-primary-300 decoration-2 hover:text-primary-900 hover:decoration-primary-700;
+}
+
+/* A gentle fade when the page changes, so navigation feels continuous. */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-enter {
+  animation: page-enter 220ms ease-out both;
+}
+
+/* Accordions open smoothly where the browser supports it. */
+details.accordion > summary {
+  @apply flex min-h-[3.5rem] cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-semibold text-gray-900;
+}
+
+details.accordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.accordion > summary::after {
+  content: '+';
+  @apply flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary-50 text-xl font-normal text-primary-800 transition-transform duration-200;
+}
+
+details.accordion[open] > summary::after {
+  content: '\2212';
+  transform: rotate(180deg);
+}
+
+details.accordion > div {
+  animation: page-enter 200ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* The page area takes focus after navigation; it should not draw a ring. */
+main:focus {
+  outline: none;
+}
+
+/* Sections that links jump to. */
+[id]:target {
+  scroll-margin-top: 7rem;
+}
+
+/* The phone shortcut bar steps aside while the menu is open. */
+body.menu-open .mobile-action-bar {
+  display: none;
+}
+
+/* On phones the cookie notice sits just above the Call / Book / Message bar,
+   so the ways to reach us are never covered. */
+@media (max-width: 767px) {
+  .cookie-notice.above-bar {
+    bottom: calc(3.5rem + env(safe-area-inset-bottom) + 1px);
+  }
+
+  body.menu-open .cookie-notice.above-bar {
+    bottom: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Reading and display options (set from the Accessibility menu)
+   --------------------------------------------------------------------------- */
+
+/* Text size: everything on the site is sized in rem, so it all scales together. */
+html.fs-1 {
+  font-size: 121%;
+}
+
+html.fs-2 {
+  font-size: 137.5%;
+}
+
+/* At the larger sizes the header gives its space to the menu. */
+html.fs-2 .header-phone,
+html.fs-1 .header-phone {
+  display: none;
+}
+
+/* On phones the name and the Menu button have to share one row, so they grow
+   a little less than the reading text does. */
+@media (max-width: 480px) {
+  html.fs-1 .header-row,
+  html.fs-2 .header-row {
+    gap: 0.5rem;
+  }
+
+  html.fs-1 .brand-mark,
+  html.fs-2 .brand-mark {
+    height: 2.25rem;
+    width: 2.25rem;
+  }
+
+  html.fs-2 .brand-word {
+    font-size: 1.1rem;
+  }
+
+  html.fs-2 .menu-toggle {
+    gap: 0.35rem;
+    padding-inline: 0.6rem;
+  }
+}
+
+@media (max-width: 400px) {
+  html.fs-2 .brand-mark {
+    display: none;
+  }
+}
+
+/* On small laptops the full menu no longer fits at the largest size, so the
+   header switches to the Menu button, the same as it does on a tablet. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  html.fs-2 .desktop-nav {
+    display: none;
+  }
+
+  html.fs-2 .menu-toggle {
+    display: flex;
+  }
+
+  html.fs-2 #mobile-menu {
+    display: block;
+  }
+}
+
+/* Larger text needs more room, so label-and-value rows stack. */
+html.fs-1 .fact-list > div,
+html.fs-2 .fact-list > div {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 0.25rem;
+}
+
+/* Columns and grouped form fields may always shrink to fit the screen. */
+.grid > *,
+fieldset {
+  min-width: 0;
+}
+
+/* A long word, such as an email address, wraps instead of pushing the page
+   wider than a small screen. */
+a[href^='mailto:'] {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  html.fs-1,
+  html.fs-2 {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Underline every link. */
+html.ul a {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+}
+
+/* A whole card that is one link: underline its heading, not every line in it. */
+html.ul a:has(h2, h3),
+html.hc main a:has(h2, h3) {
+  text-decoration: none !important;
+}
+
+html.ul a:has(h2, h3) :is(h2, h3),
+html.hc main a:has(h2, h3) :is(h2, h3) {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* More room between lines, words and letters. */
+html.sp body {
+  letter-spacing: 0.03em;
+  word-spacing: 0.12em;
+}
+
+html.sp p,
+html.sp li,
+html.sp dd,
+html.sp dt,
+html.sp label,
+html.sp summary {
+  line-height: 2 !important;
+}
+
+/* Higher contrast: black on white, white on black, heavier borders. */
+html.hc body,
+html.hc [class*='text-gray-5'],
+html.hc [class*='text-gray-6'],
+html.hc [class*='text-gray-7'],
+html.hc [class*='text-gray-8'],
+html.hc [class*='text-gray-9'],
+html.hc [class*='text-primary-6'],
+html.hc [class*='text-primary-7'],
+html.hc [class*='text-primary-8'],
+html.hc [class*='text-primary-9'] {
+  color: #000 !important;
+}
+
+html.hc [class*='text-accent-7'],
+html.hc [class*='text-accent-8'],
+html.hc [class*='text-accent-9'] {
+  color: #000 !important;
+}
+
+html.hc [class*='text-success-'] {
+  color: #004d1a !important;
+}
+
+html.hc [class*='text-error-6'],
+html.hc [class*='text-error-7'],
+html.hc [class*='text-error-8'] {
+  color: #7a0000 !important;
+}
+
+html.hc [class*='bg-primary-50'],
+html.hc [class*='bg-primary-100'],
+html.hc [class*='bg-gray-50'],
+html.hc [class*='bg-accent-50'],
+html.hc [class*='bg-accent-100'],
+html.hc [class*='bg-success-50'],
+html.hc [class*='bg-success-100'],
+html.hc [class*='bg-error-50'],
+html.hc [class*='bg-error-100'],
+html.hc [class*='bg-white']:not([class*='bg-white/1']) {
+  background-color: #fff !important;
+}
+
+/* Soft translucent panels on dark sections become outlined instead. */
+html.hc [class*='bg-white/1'] {
+  background-color: transparent !important;
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+html.hc [class*='bg-primary-7'],
+html.hc [class*='bg-primary-8'],
+html.hc [class*='bg-primary-9'],
+html.hc .btn-primary {
+  background-color: #000 !important;
+}
+
+html.hc [class*='bg-primary-7'],
+html.hc [class*='bg-primary-8'],
+html.hc [class*='bg-primary-9'],
+html.hc [class*='bg-primary-7'] :is(h1, h2, h3, p, span, a, li, dt, dd),
+html.hc [class*='bg-primary-8'] :is(h1, h2, h3, p, span, a, li, dt, dd),
+html.hc [class*='bg-primary-9'] :is(h1, h2, h3, p, span, a, li, dt, dd),
+html.hc .btn-primary,
+html.hc [class*='text-primary-1'],
+html.hc [class*='text-primary-2'],
+html.hc [class*='text-primary-3'] {
+  color: #fff !important;
+}
+
+html.hc body :is(a, button).btn-accent,
+html.hc body .btn-accent * {
+  background-color: #ffd84d !important;
+  color: #000 !important;
+}
+
+html.hc .btn-on-dark {
+  border-color: #fff !important;
+}
+
+html.hc body :is(a, button).btn-secondary,
+html.hc body .btn-secondary * {
+  background-color: #fff !important;
+  border-color: #000 !important;
+  color: #000 !important;
+}
+
+html.hc [class*='border-gray-'],
+html.hc [class*='border-primary-2'],
+html.hc .input-field,
+html.hc .choice {
+  border-color: #000 !important;
+}
+
+html.hc main a:not([class*='btn']) {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+html.hc [aria-hidden='true'][class*='rounded-full'][class*='pointer-events-none'] {
+  display: none;
+}
+
+@media print {
+  .mobile-action-bar,
+  header.sticky nav,
+  header.sticky button {
+    display: none !important;
+  }
+
+  .page-enter {
+    animation: none;
+  }
+
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-weight: normal;
+    font-size: 0.85em;
+  }
+}

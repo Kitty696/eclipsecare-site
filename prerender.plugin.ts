@@ -1,0 +1,198 @@
+/**
+ * Build step: turns every public page into ready-made HTML.
+ *
+ * Without this, a visitor downloads an empty page and waits for the scripts
+ * to draw it. With it, the words and layout arrive in the first download, so
+ * pages show sooner (most noticeably on older phones and slow connections),
+ * nothing jumps around while loading, and search engines and link previews
+ * see each page's own title and description.
+ *
+ * It runs automatically at the end of `vite build`. If anything here fails,
+ * the build still succeeds and the site simply works the earlier way.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { build, type Plugin } from 'vite';
+import react from '@vitejs/plugin-react';
+
+interface ServerEntry {
+  render: (path: string) => Promise<string>;
+  publicPaths: string[];
+  getPageMeta: (path: string) => { title: string; description: string; index: boolean; module?: string };
+  canonicalUrl: (path: string) => string;
+  breadcrumbs: (path: string) => { name: string; url: string }[];
+  site: { url: string };
+  redirects: [from: string, to: string][];
+}
+
+type Manifest = Record<string, { file: string; imports?: string[]; css?: string[] }>;
+
+const escapeHtml = (text: string) =>
+  text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/** Swaps the value of one attribute on the first tag that matches `tag`. */
+function setAttribute(html: string, tag: RegExp, attribute: string, value: string): string {
+  return html.replace(tag, (found) => found.replace(new RegExp(`${attribute}="[^"]*"`), `${attribute}="${escapeHtml(value)}"`));
+}
+
+/**
+ * If the host hands this file to a different address (its catch-all for pages
+ * that are not pre-built), empty it at once so the right page is drawn instead.
+ */
+const guard =
+  "<script>(function(){var r=document.getElementById('root'),p=location.pathname.replace(/\\/+$/,'')||'/';if(r.getAttribute('data-page')!==p)r.innerHTML=''})()</script>";
+
+/** Gives up on a step that never finishes, so a publish can never hang here. */
+function withTimeout<T>(task: Promise<T>, ms: number, message: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>;
+  const limit = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(message)), ms);
+  });
+  return Promise.race([task, limit]).finally(() => clearTimeout(timer));
+}
+
+export default function prerender(): Plugin {
+  let root = process.cwd();
+  let outDir = path.resolve(root, 'dist');
+  let skip = false;
+
+  return {
+    name: 'eclipsecare-prerender',
+    apply: 'build',
+
+    config() {
+      // A list of which script belongs to which page, so each page can ask for its own early.
+      return { build: { manifest: true } };
+    },
+
+    configResolved(config) {
+      root = config.root;
+      outDir = path.resolve(root, config.build.outDir);
+      skip = Boolean(config.build.ssr);
+    },
+
+    async closeBundle() {
+      if (skip) return;
+      const work = path.join(root, 'node_modules', '.eclipsecare-prerender');
+
+      try {
+        const indexFile = path.join(outDir, 'index.html');
+        let template = fs.readFileSync(indexFile, 'utf8');
+
+        // Ask for the typeface straight away, so text appears in it sooner.
+        const font = fs.readdirSync(path.join(outDir, 'assets')).find((name) => /^lexend-latin-wght-normal-.*\.woff2$/.test(name));
+        if (font && !template.includes(font)) {
+          template = template.replace(
+            '</title>',
+            `</title>\n    <link rel="preload" href="/assets/${font}" as="font" type="font/woff2" crossorigin />`
+          );
+          fs.writeFileSync(indexFile, template);
+        }
+
+        // Build a copy of the site that can run here, outside a browser.
+        await build({
+          configFile: false,
+          root,
+          logLevel: 'error',
+          publicDir: false,
+          plugins: [react()],
+          // React and the router are used from node_modules as they are, so there is
+          // only ever one copy of each; the icon set has to be bundled to load here.
+          ssr: { noExternal: ['lucide-react'] },
+          build: {
+            ssr: path.join(root, 'src', 'entry-server.tsx'),
+            outDir: work,
+            emptyOutDir: true,
+            rollupOptions: { output: { entryFileNames: 'entry-server.mjs', chunkFileNames: '[name]-[hash].mjs' } },
+          },
+        });
+        const server: ServerEntry = await import(`${pathToFileURL(path.join(work, 'entry-server.mjs')).href}?t=${Date.now()}`);
+
+        const manifestFile = path.join(outDir, '.vite', 'manifest.json');
+        const manifest: Manifest = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : {};
+
+        /** The page's own script and anything it needs, so the browser fetches them alongside the HTML. */
+        const scriptsFor = (module?: string): string[] => {
+          const seen = new Set<string>();
+          const visit = (key: string) => {
+            const entry = manifest[key];
+            if (!entry || seen.has(entry.file)) return;
+            seen.add(entry.file);
+            (entry.imports ?? []).forEach(visit);
+          };
+          if (module) visit(`src/pages/${module}.tsx`);
+          const main = manifest['index.html']?.file;
+          return [...seen].filter((file) => file !== main && !template.includes(file));
+        };
+
+        const pages: { file: string; html: string }[] = [];
+        for (const route of server.publicPaths) {
+          const meta = server.getPageMeta(route);
+          const url = server.canonicalUrl(route);
+          const body = await withTimeout(server.render(route), 30000, `drawing ${route} took too long`);
+
+          let html = template.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(meta.title)}</title>`);
+          html = setAttribute(html, /<meta\s+name="description"[^>]*>/, 'content', meta.description);
+          html = setAttribute(html, /<meta\s+property="og:title"[^>]*>/, 'content', meta.title);
+          html = setAttribute(html, /<meta\s+property="og:description"[^>]*>/, 'content', meta.description);
+          html = setAttribute(html, /<meta\s+property="og:url"[^>]*>/, 'content', url);
+          html = setAttribute(html, /<link\s+rel="canonical"[^>]*>/, 'href', url);
+
+          const head: string[] = scriptsFor(meta.module).map((file) => `<link rel="modulepreload" crossorigin href="/${file}" />`);
+          const trail = server.breadcrumbs(route);
+          if (trail.length > 1) {
+            head.push(
+              `<script type="application/ld+json">${JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'BreadcrumbList',
+                itemListElement: trail.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: item.url })),
+              }).replace(/</g, '\\u003c')}</script>`
+            );
+          }
+          if (head.length) html = html.replace('</head>', `  ${head.join('\n    ')}\n  </head>`);
+
+          if (!html.includes('<div id="root"></div>')) throw new Error('index.html has no empty <div id="root"></div> to fill');
+          html = html.replace('<div id="root"></div>', `<div id="root" data-page="${route}">${body}</div>${guard}`);
+
+          // "/services" is written as services.html, which hosts serve at /services.
+          pages.push({ file: route === '/' ? 'index.html' : `${route.slice(1)}.html`, html });
+        }
+
+        // Nothing is written until every page has been drawn without error.
+        for (const page of pages) {
+          const target = path.join(outDir, page.file);
+          fs.mkdirSync(path.dirname(target), { recursive: true });
+          fs.writeFileSync(target, page.html);
+        }
+
+        const today = new Date().toISOString().slice(0, 10);
+        fs.writeFileSync(
+          path.join(outDir, 'sitemap.xml'),
+          `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${server.publicPaths
+            .map((route) => `  <url><loc>${server.canonicalUrl(route)}</loc><lastmod>${today}</lastmod></url>`)
+            .join('\n')}\n</urlset>\n`
+        );
+
+        // Old addresses become permanent redirects at the host, ahead of whatever
+        // rules public/_redirects already holds.
+        const redirectsFile = path.join(outDir, '_redirects');
+        const existing = fs.existsSync(redirectsFile) ? fs.readFileSync(redirectsFile, 'utf8') : '';
+        const width = Math.max(...server.redirects.map(([from]) => from.length)) + 2;
+        fs.writeFileSync(
+          redirectsFile,
+          `# Old addresses (from src/config/redirects.ts)\n${server.redirects
+            .map(([from, to]) => `${from.padEnd(width)}${to}  301`)
+            .join('\n')}\n\n${existing}`
+        );
+
+        console.log(`\u2713 ${pages.length} pages pre-built as HTML`);
+      } catch (error) {
+        console.warn(`\nPages were not pre-built as HTML (the site still works without it): ${error instanceof Error ? error.message : error}\n`);
+      } finally {
+        fs.rmSync(work, { recursive: true, force: true });
+        fs.rmSync(path.join(outDir, '.vite'), { recursive: true, force: true });
+      }
+    },
+  };
+}
