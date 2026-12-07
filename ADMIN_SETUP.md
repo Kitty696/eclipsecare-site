@@ -1,142 +1,82 @@
-# Admin Account Setup Instructions
+# Admin area: setup and use
 
-## Creating the Admin Account
+The admin area is at `/admin`. It is where Eclipsecare staff read website enquiries and
+participants' requests, and see participants' details and documents.
 
-The admin account needs to be created through the Supabase Dashboard and then granted admin privileges.
+## 1. Set up the database (once)
 
-### Step 1: Create Admin User Account
+In the Supabase dashboard open **SQL Editor**, and run these two scripts in this order
+(paste the whole file, press **Run**). Both are safe to run again.
 
-1. Go to the Supabase Dashboard
-2. Navigate to **Authentication** > **Users**
-3. Click **Add User** or use the sign-up page at `/signup`
-4. Create account with:
-   - Email: `support@eclipsecare.com.au`
-   - Password: (Set a secure password)
-   - Full Name: `Eclipsecare Admin`
+1. `supabase/migrations/20261206120000_create_enquiries.sql` adds the table the website's forms
+   save to.
+2. `supabase/migrations/20261207090000_portal_access_rules.sql` sets who can see what in the
+   portal, creates the private storage for uploaded documents, and makes sure admin rights
+   cannot be changed from the website.
 
-### Step 2: Grant Admin Privileges
+## 2. Make an account an admin
 
-After creating the account, run this SQL query in the Supabase SQL Editor:
+1. Create the account on the website at `/signup` with a strong password that is not used
+   anywhere else. Confirm the email if asked, then sign in once.
+2. In the Supabase **SQL Editor** run this, with the account's email address:
+
+   ```sql
+   UPDATE public.profiles
+   SET is_admin = true, role = 'admin'
+   WHERE id = (SELECT id FROM auth.users WHERE email = 'name@example.com');
+   ```
+
+3. Sign out of the website and back in. "Go to admin" now shows in the portal.
+
+Admin rights can only be given this way, from the Supabase dashboard. The website cannot grant
+them, to anyone. To take them away, run the same thing with `is_admin = false, role = 'participant'`.
+
+To see who is an admin:
 
 ```sql
--- Update the profile to grant admin access
-UPDATE profiles
-SET
-  is_admin = true,
-  role = 'admin'
-WHERE id = (
-  SELECT id FROM auth.users WHERE email = 'support@eclipsecare.com.au'
-);
+SELECT p.full_name, u.email
+FROM public.profiles p JOIN auth.users u ON u.id = p.id
+WHERE p.is_admin;
 ```
 
-### Step 3: Verify Admin Access
+Keep the list short. An admin can read every participant's details, requests and documents.
 
-1. Log in with `support@eclipsecare.com.au`
-2. Navigate to `/portal`
-3. You should see an "Admin Portal" button in the sidebar
-4. Click it to access `/admin` with full administrative capabilities
+## 3. What is in the admin area
 
-## Admin Capabilities
+| Page | What it is for |
+| --- | --- |
+| Overview | Counts of what is waiting, and the newest items |
+| Website enquiries | Messages, referrals and feedback from the website's forms. Mark each one in progress or done |
+| Requests | What participants have sent from the portal, urgent first, with their name and phone. Mark in progress or resolved |
+| Participants | Everyone with a portal account, and the details they entered. Search by name, NDIS number or phone |
+| Documents | Files participants have uploaded. Each opens through a link that works for one minute |
+| Agreements | Which of the four agreements and policies each participant has confirmed, and when |
+| Website visits | Page views from visitors who allowed counting in the cookie notice |
 
-The admin account has the following capabilities:
+## 4. Supabase settings the portal relies on
 
-### Dashboard
-- View statistics across all participants
-- Monitor system-wide metrics
-- Track agreement acceptance rates
+- **Authentication → URL Configuration.** Site URL: `https://eclipsecare.com.au`. Under Redirect
+  URLs add `https://eclipsecare.com.au/reset-password` and `https://eclipsecare.com.au/portal`.
+  Without the first, the link in a "forgotten password" email will not open the right page.
+- **Email confirmation** can be on or off. With it on, a new person is told to check their email
+  before they can sign in.
+- The website needs `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` set where it is built
+  (see the README).
 
-### Participant Management
-- View all participant profiles
-- Access participant details (NDIS numbers, contact info)
-- Monitor participant activity
+## What it does not do
 
-### Agreement Monitoring
-- See all agreement acceptances system-wide
-- Track which participants have accepted which agreements
-- View acceptance timestamps and versions
-- Filter agreements by type (Service Agreement, Terms of Service, Privacy Policy, Code of Conduct)
+- It does not keep a log of what admins look at or change.
+- Admins cannot edit a participant's details or upload a file for them. Participants do that
+  themselves, or staff do it in the Supabase dashboard.
+- Anyone can create a portal account. An account sees only its own information, and new accounts
+  show up under Participants.
+- It does not send emails or text messages. Check Website enquiries and Requests regularly.
 
-### Document Management
-- View all uploaded documents across all participants
-- Access document metadata (file names, categories, upload dates)
-- Monitor document activity
+## If something does not work
 
-### Support Request Management
-- View all support requests from all participants
-- Update request status (Open → In Progress → Resolved)
-- Prioritize and manage support tickets
-- Track response times
-
-## Security Features
-
-### Row Level Security (RLS)
-- All admin access is controlled through RLS policies
-- Admins can only access data through explicit policy permissions
-- Regular users cannot access admin functions
-
-### Audit Logging
-- All admin actions are logged in the `admin_audit_log` table
-- Logs include: admin user, action type, target user, timestamp
-- Provides full audit trail for compliance
-
-### Access Control
-- Admin portal redirects non-admin users to regular portal
-- Admin routes are protected at the database level
-- is_admin flag must be true to access admin views
-
-## Database Schema
-
-### Profiles Table (Updated)
-```sql
-profiles:
-  - is_admin (boolean, default: false)
-  - role (text, default: 'participant')
-```
-
-### Admin Audit Log Table
-```sql
-admin_audit_log:
-  - id (uuid)
-  - admin_user_id (uuid, references profiles)
-  - action (text)
-  - target_user_id (uuid, references profiles)
-  - details (jsonb)
-  - ip_address (text)
-  - created_at (timestamptz)
-```
-
-### Admin Dashboard Stats View
-```sql
-admin_dashboard_stats:
-  - total_participants
-  - total_documents
-  - open_requests
-  - in_progress_requests
-  - total_agreement_acceptances
-  - participants_with_agreements
-```
-
-## Important Notes
-
-1. **Single Admin Account**: Only `support@eclipsecare.com.au` should be granted admin access
-2. **Password Security**: Use a strong, unique password and store it securely
-3. **Access Monitoring**: Regularly review audit logs for suspicious activity
-4. **Data Privacy**: Admin access includes sensitive participant data - handle responsibly
-5. **Compliance**: All admin actions are logged for NDIS compliance requirements
-
-## Troubleshooting
-
-### Admin button not showing
-- Verify is_admin flag is set to true in profiles table
-- Clear browser cache and reload
-- Check console for errors
-
-### Cannot access admin portal
-- Verify RLS policies are active
-- Ensure user is authenticated
-- Check admin_dashboard_stats view exists
-
-### Audit logs not recording
-- Verify admin_audit_log table exists
-- Check RLS policies allow inserts
-- Ensure proper permissions
+- **"Go to admin" does not show.** The account is not an admin yet (step 2), or it needs to sign
+  out and in again.
+- **A red note on the Overview says something could not be loaded.** A table or rule is missing.
+  Run the two scripts in step 1 again.
+- **A document will not open or upload.** The storage for documents is missing. Run script 2 in
+  step 1 again.

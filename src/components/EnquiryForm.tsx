@@ -268,7 +268,7 @@ export default function EnquiryForm({ variant = 'enquiry', defaultService }: Enq
       {isReferral && roleField}
 
       {!isReferral && form.services.length > 0 && (
-        <p className="rounded-lg bg-primary-50 px-4 py-3 text-gray-800">
+        <p className="rounded-lg bg-tone-50 px-4 py-3 text-gray-800">
           Your message will be marked as about <strong className="font-semibold text-gray-900">{form.services.join(', ')}</strong>.
         </p>
       )}

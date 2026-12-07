@@ -141,7 +141,7 @@ export default function FeedbackForm() {
         )}
       </div>
 
-      <fieldset className="rounded-lg bg-primary-50 p-5">
+      <fieldset className="rounded-lg bg-tone-50 p-5">
         <legend className="field-label float-left mb-1 w-full">Would you like a reply?</legend>
         <p className="clear-both text-gray-700">Leave these blank to stay anonymous. We can only reply if you tell us how to reach you.</p>
         <div className="mt-4 grid gap-5 sm:grid-cols-2">

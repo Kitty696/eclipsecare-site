@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import ServiceIcon from './ServiceIcon';
 import { needs, servicePath, services } from '../data/services';
+import { needTone } from '../config/tones';
 
 /**
  * "What do you need help with?" A set of tabs that sorts the services by
@@ -46,12 +47,12 @@ export default function ServiceFinder() {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(need.key)}
               onKeyDown={(e) => onKeyDown(e, index)}
-              className={`min-h-[3rem] rounded-full border-2 px-5 py-2 text-base font-semibold transition-colors duration-150 ${
-                selected
-                  ? 'border-primary-700 bg-primary-700 text-white'
-                  : 'border-primary-200 bg-white text-primary-900 hover:border-primary-700'
+              data-tone={needTone[need.key]}
+              className={`flex min-h-[3rem] items-center gap-2.5 rounded-full border-2 px-5 py-2 text-base font-semibold transition-colors duration-150 ${
+                selected ? 'border-tone-700 bg-tone-700 text-white' : 'border-tone-200 bg-white text-gray-900 hover:border-tone-600 hover:bg-tone-50'
               }`}
             >
+              <span className={`h-2.5 w-2.5 flex-shrink-0 rounded-full ${selected ? 'bg-white' : 'bg-tone-500'}`} aria-hidden="true" />
               {need.label}
             </button>
           );
@@ -63,14 +64,15 @@ export default function ServiceFinder() {
         id="need-panel"
         aria-labelledby={`need-tab-${active}`}
         key={active}
-        className={`mt-6 rounded-xl bg-white p-4 shadow-lg sm:p-8 ${hasChanged ? 'page-enter' : ''}`}
+        data-tone={needTone[active]}
+        className={`mt-6 rounded-xl border-t-4 border-tone-500 bg-white p-4 shadow-lg sm:p-8 ${hasChanged ? 'page-enter' : ''}`}
       >
         <p className="max-w-measure text-lg text-gray-700">{current.prompt}</p>
         <ul className={`mt-6 grid gap-4 ${matches.length > 1 ? 'md:grid-cols-2' : ''}`}>
           {matches.map((service) => (
             <li key={service.slug}>
-              <Link to={servicePath(service.slug)} className="group flex h-full gap-4 rounded-lg border border-gray-200 p-4 transition-colors sm:p-5 duration-150 hover:border-primary-700 hover:bg-primary-50">
-                <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-800">
+              <Link to={servicePath(service.slug)} className="group flex h-full gap-4 rounded-lg border border-gray-200 p-4 transition-colors duration-150 hover:border-tone-600 hover:bg-tone-50 sm:p-5">
+                <span className="icon-chip h-12 w-12">
                   <ServiceIcon icon={service.icon} />
                 </span>
                 <span className="flex-1">

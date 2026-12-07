@@ -1,194 +1,169 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useId, useState, type FormEvent } from 'react';
+import { Link, Navigate } from 'react-router-dom';
+import { MailCheck } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
-import { UserPlus, Mail, Lock, User, AlertCircle, CheckCircle } from 'lucide-react';
-import LogoMark from '../components/LogoMark';
+import AuthCard, { PasswordField } from '../components/account/AuthCard';
+import { ErrorNote, Loading } from '../components/account/ui';
+import { friendlyError } from '../lib/portal';
+import { site } from '../config/site';
 
-function Signup() {
+export default function Signup() {
+  const { user, loading, signUp } = useAuth();
+  const id = useId();
+
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const { signUp } = useAuth();
-  const navigate = useNavigate();
+  const [errors, setErrors] = useState<{ name?: string; email?: string; password?: string; form?: string }>({});
+  const [working, setWorking] = useState(false);
+  const [confirmSentTo, setConfirmSentTo] = useState('');
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError('');
+  if (loading && !working) return <Loading />;
+  if (user) return <Navigate to="/portal" replace />;
 
-    if (password !== confirmPassword) {
-      setError('Passwords do not match');
-      return;
-    }
-
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters');
-      return;
-    }
-
-    setLoading(true);
-
-    const { error } = await signUp(email, password, fullName);
-
-    if (error) {
-      setError(error.message);
-      setLoading(false);
-    } else {
-      setSuccess(true);
-      setLoading(false);
-      setTimeout(() => {
-        navigate('/portal');
-      }, 2000);
-    }
-  };
-
-  if (success) {
+  if (confirmSentTo) {
     return (
-      <div className="min-h-screen bg-primary-50 flex items-center justify-center px-4">
-        <div className="max-w-md w-full">
-          <div className="bg-white rounded-2xl shadow-xl p-8 text-center">
-            <div className="w-16 h-16 bg-success-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <CheckCircle className="h-8 w-8 text-success-600" />
-            </div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">Account Created!</h2>
-            <p className="text-gray-600 mb-4">
-              Your account has been successfully created. Redirecting to your portal...
+      <AuthCard title="Check your email">
+        <div data-tone="green" className="flex gap-4">
+          <span className="icon-chip h-12 w-12">
+            <MailCheck className="h-6 w-6" aria-hidden="true" />
+          </span>
+          <div className="space-y-3 text-lg text-gray-800" role="status">
+            <p>
+              We have sent a link to <strong className="font-semibold text-gray-900">{confirmSentTo}</strong>. Open it to confirm your email
+              address, then sign in.
             </p>
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-700 mx-auto"></div>
+            <p className="text-base text-gray-700">It can take a few minutes to arrive. If you cannot see it, check your junk mail.</p>
           </div>
         </div>
-      </div>
+        <p className="mt-7 border-t border-gray-200 pt-6">
+          <Link to="/login" className="link">
+            Go to sign in
+          </Link>
+        </p>
+      </AuthCard>
     );
   }
 
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    const next: typeof errors = {};
+    if (!fullName.trim()) next.name = 'Enter your name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) next.email = 'Enter an email address, like name@example.com.';
+    if (password.length < 8) next.password = 'Choose a password with at least 8 characters.';
+    setErrors(next);
+    if (Object.keys(next).length) return;
+
+    setWorking(true);
+    const { error, needsConfirmation } = await signUp(email.trim(), password, fullName.trim());
+    if (error) {
+      setErrors({ form: friendlyError(error, 'We could not create the account. Try again, or call us if it keeps happening.') });
+      setWorking(false);
+    } else if (needsConfirmation) {
+      setConfirmSentTo(email.trim());
+      setWorking(false);
+    }
+    // Otherwise the person is signed in and this page redirects to the portal by itself.
+  };
+
   return (
-    <div className="min-h-screen bg-primary-50 flex items-center justify-center px-4 py-12">
-      <div className="max-w-md w-full">
-        <div className="bg-white rounded-2xl shadow-xl p-8">
-          <div className="text-center mb-8">
-            <Link to="/" className="inline-block mb-4">
-              <LogoMark className="h-16 w-16 mx-auto" decorative={false} />
-            </Link>
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">Create Account</h1>
-            <p className="text-gray-600">Join the Eclipsecare participant portal</p>
-          </div>
+    <AuthCard title="Create an account" intro="For Eclipsecare participants and the people who help them.">
+      {errors.form && <ErrorNote className="mb-6">{errors.form}</ErrorNote>}
 
-          {error && (
-            <div className="mb-6 bg-error-50 border border-error-200 rounded-lg p-4 flex items-start">
-              <AlertCircle className="h-5 w-5 text-error-600 mr-3 mt-0.5 flex-shrink-0" />
-              <div className="text-sm text-error-800">{error}</div>
-            </div>
+      <form onSubmit={handleSubmit} noValidate className="space-y-6">
+        <div>
+          <label htmlFor={`${id}-name`} className="field-label">
+            Your name
+          </label>
+          <input
+            id={`${id}-name`}
+            type="text"
+            className="input-field"
+            value={fullName}
+            onChange={(e) => {
+              setFullName(e.target.value);
+              setErrors((current) => ({ ...current, name: undefined }));
+            }}
+            autoComplete="name"
+            aria-invalid={errors.name ? true : undefined}
+            aria-describedby={errors.name ? `${id}-name-error` : undefined}
+          />
+          {errors.name && (
+            <span id={`${id}-name-error`} className="field-error">
+              {errors.name}
+            </span>
           )}
-
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
-                Full Name
-              </label>
-              <div className="relative">
-                <User className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
-                <input
-                  type="text"
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  required
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-600 focus:border-transparent"
-                  placeholder="John Smith"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
-                Email Address
-              </label>
-              <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-600 focus:border-transparent"
-                  placeholder="your.email@example.com"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
-                Password
-              </label>
-              <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-600 focus:border-transparent"
-                  placeholder="At least 6 characters"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
-                Confirm Password
-              </label>
-              <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
-                <input
-                  type="password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  required
-                  className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-600 focus:border-transparent"
-                  placeholder="Confirm your password"
-                />
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full bg-primary-700 hover:bg-primary-800 text-white font-semibold py-3 px-4 rounded-lg transition-colors flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {loading ? (
-                <>
-                  <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
-                  Creating account...
-                </>
-              ) : (
-                <>
-                  <UserPlus className="h-5 w-5 mr-2" />
-                  Create Account
-                </>
-              )}
-            </button>
-          </form>
-
-          <div className="mt-6 text-center">
-            <p className="text-gray-600">
-              Already have an account?{' '}
-              <Link to="/login" className="text-primary-700 hover:text-primary-700 font-semibold">
-                Sign in
-              </Link>
-            </p>
-          </div>
-
-          <div className="mt-6 pt-6 border-t border-gray-200 text-center">
-            <Link to="/" className="text-gray-600 hover:text-gray-900 text-sm">
-              ← Back to Home
-            </Link>
-          </div>
         </div>
-      </div>
-    </div>
+
+        <div>
+          <label htmlFor={`${id}-email`} className="field-label">
+            Email address
+          </label>
+          <span id={`${id}-email-hint`} className="field-hint">
+            You will use this to sign in.
+          </span>
+          <input
+            id={`${id}-email`}
+            type="email"
+            className="input-field"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              setErrors((current) => ({ ...current, email: undefined }));
+            }}
+            autoComplete="email"
+            inputMode="email"
+            aria-invalid={errors.email ? true : undefined}
+            aria-describedby={`${id}-email-hint${errors.email ? ` ${id}-email-error` : ''}`}
+          />
+          {errors.email && (
+            <span id={`${id}-email-error`} className="field-error">
+              {errors.email}
+            </span>
+          )}
+        </div>
+
+        <PasswordField
+          label="Choose a password"
+          hint="At least 8 characters. A few words run together is easier to remember than one hard word."
+          value={password}
+          onChange={(value) => {
+            setPassword(value);
+            setErrors((current) => ({ ...current, password: undefined }));
+          }}
+          autoComplete="new-password"
+          error={errors.password}
+        />
+
+        <button type="submit" className="btn-primary w-full" disabled={working}>
+          {working ? 'Creating your account…' : 'Create account'}
+        </button>
+
+        <p className="text-sm text-gray-600">
+          By creating an account you agree to the{' '}
+          <Link to="/terms-of-use" className="link">
+            website terms
+          </Link>{' '}
+          and{' '}
+          <Link to="/privacy-policy" className="link">
+            privacy policy
+          </Link>
+          .
+        </p>
+      </form>
+
+      <p className="mt-7 border-t border-gray-200 pt-6">
+        <Link to="/login" className="link">
+          I already have an account
+        </Link>
+      </p>
+      <p className="mt-3 text-gray-700">
+        Not sure whether you should have one? Call us on{' '}
+        <a href={site.phoneHref} className="link">
+          {site.phone}
+        </a>
+        .
+      </p>
+    </AuthCard>
   );
 }
-
-export default Signup;

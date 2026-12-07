@@ -74,7 +74,7 @@ export type AdminAuditLog = {
   admin_user_id: string;
   action: string;
   target_user_id: string | null;
-  details: any;
+  details: Record<string, unknown> | null;
   ip_address: string | null;
   created_at: string;
 };

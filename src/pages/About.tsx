@@ -5,6 +5,7 @@ import ServiceIcon from '../components/ServiceIcon';
 import ContactBand from '../components/ContactBand';
 import { servicePath, services } from '../data/services';
 import { site } from '../config/site';
+import { needTone } from '../config/tones';
 
 const values = [
   { title: 'Respect', text: 'Your dignity, your rights and your choices come first.' },
@@ -37,7 +38,7 @@ function About() {
             </p>
           </div>
           <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-            <div className="absolute -left-4 -top-4 h-full w-full rounded-xl bg-primary-200" aria-hidden="true" />
+            <div className="absolute -left-4 -top-4 h-full w-full rounded-xl bg-tone-200" aria-hidden="true" />
             <picture>
               <source srcSet="/images/about-support.avif" type="image/avif" />
               <source srcSet="/images/about-support.webp" type="image/webp" />
@@ -60,7 +61,7 @@ function About() {
           </h2>
           <dl className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((value) => (
-              <div key={value.title} className="rounded-xl bg-primary-50 p-6">
+              <div key={value.title} className="rounded-xl border-t-4 border-tone-500 bg-tone-50 p-6">
                 <dt className="text-xl font-bold text-gray-900">{value.title}</dt>
                 <dd className="mt-2 text-gray-800">{value.text}</dd>
               </div>
@@ -74,9 +75,9 @@ function About() {
           </h2>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {services.map((service) => (
-              <li key={service.slug}>
-                <Link to={servicePath(service.slug)} className="flex min-h-[4rem] items-center gap-3 rounded-lg border border-gray-200 p-4 font-semibold text-gray-900 transition-colors duration-150 hover:border-primary-700 hover:bg-primary-50">
-                  <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-800">
+              <li key={service.slug} data-tone={needTone[service.need]}>
+                <Link to={servicePath(service.slug)} className="flex min-h-[4rem] items-center gap-3 rounded-lg border border-gray-200 p-4 font-semibold text-gray-900 transition-colors duration-150 hover:border-tone-600 hover:bg-tone-50">
+                  <span className="icon-chip h-10 w-10">
                     <ServiceIcon icon={service.icon} className="h-5 w-5" />
                   </span>
                   {service.title}
@@ -84,7 +85,7 @@ function About() {
               </li>
             ))}
             <li>
-              <Link to="/services" className="flex min-h-[4rem] items-center justify-between gap-3 rounded-lg bg-primary-50 p-4 font-semibold text-primary-800 transition-colors duration-150 hover:bg-primary-100">
+              <Link to="/services" className="flex min-h-[4rem] items-center justify-between gap-3 rounded-lg bg-tone-50 p-4 font-semibold text-tone-700 transition-colors duration-150 hover:bg-tone-100">
                 Compare all services
                 <ArrowRight className="h-5 w-5 flex-shrink-0" aria-hidden="true" />
               </Link>

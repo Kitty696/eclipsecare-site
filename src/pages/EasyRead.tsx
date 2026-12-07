@@ -41,7 +41,7 @@ const easyServices: Record<string, string> = {
 function Row({ icon: Icon, children }: { icon: LucideIcon; children: React.ReactNode }) {
   return (
     <li className="flex items-start gap-5 py-5">
-      <span className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-xl bg-primary-100 text-primary-800">
+      <span className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-xl bg-tone-100 text-tone-700">
         <Icon className="h-9 w-9" aria-hidden="true" strokeWidth={1.75} />
       </span>
       <div className="space-y-2 pt-1 text-xl leading-relaxed text-gray-900">{children}</div>
@@ -95,7 +95,7 @@ function EasyRead() {
             <ul className="mt-4 divide-y divide-gray-200 border-y border-gray-200">
               {services.map((service) => (
                 <li key={service.slug} className="flex items-start gap-5 py-5">
-                  <span className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-xl bg-primary-100 text-primary-800">
+                  <span className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-xl bg-tone-100 text-tone-700">
                     <ServiceIcon icon={service.icon} className="h-9 w-9" />
                   </span>
                   <div className="space-y-1 pt-1 text-xl leading-relaxed text-gray-900">

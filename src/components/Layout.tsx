@@ -5,6 +5,7 @@ import Footer from './Footer';
 import MobileActionBar from './MobileActionBar';
 import PageErrorBoundary from './PageErrorBoundary';
 import { applyPageMeta } from '../lib/meta';
+import { pageTone } from '../config/pages';
 
 /** Page frame shared by every page: skip link, header, content, footer, phone shortcuts. */
 export default function Layout() {
@@ -26,7 +27,7 @@ export default function Layout() {
       </a>
       <MainNav />
       {/* Re-keyed on each page so the new page fades in. */}
-      <main id="main" key={pathname} className={`flex-1 ${arrivedHere ? '' : 'page-enter'}`} tabIndex={-1}>
+      <main id="main" key={pathname} data-tone={pageTone(pathname)} className={`flex-1 ${arrivedHere ? '' : 'page-enter'}`} tabIndex={-1}>
         <PageErrorBoundary>
           <Suspense fallback={<div className="min-h-[60vh]" role="status" aria-label="Loading page" />}>
             <Outlet />

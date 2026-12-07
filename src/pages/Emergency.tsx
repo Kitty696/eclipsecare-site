@@ -76,7 +76,7 @@ function Emergency() {
           <h2 id="during-heading" className="section-heading">
             If something happens during a support
           </h2>
-          <ol className="mt-6 list-decimal space-y-3 pl-6 text-lg text-gray-800 marker:font-bold marker:text-primary-700">
+          <ol className="mt-6 list-decimal space-y-3 pl-6 text-lg text-gray-800 marker:font-bold marker:text-tone-700">
             <li>Your support worker's first job is to make sure you are safe, and to call 000 if it is needed.</li>
             <li>We record what happened and talk with you about what happens next.</li>
             <li>Serious incidents are reported to the NDIS Commission, as the law requires.</li>

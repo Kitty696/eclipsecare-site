@@ -5,6 +5,7 @@ import ServiceIcon from '../components/ServiceIcon';
 import ContactBand from '../components/ContactBand';
 import { servicePath, services } from '../data/services';
 import { site } from '../config/site';
+import { needTone } from '../config/tones';
 
 function Services() {
   return (
@@ -17,17 +18,17 @@ function Services() {
       <div className="page-container py-14 lg:py-20">
         <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {services.map((service) => (
-            <li key={service.slug}>
+            <li key={service.slug} data-tone={needTone[service.need]}>
               <Link
                 to={servicePath(service.slug)}
-                className="group flex h-full flex-col rounded-xl border border-gray-200 bg-white p-6 transition-colors duration-150 hover:border-primary-700 hover:bg-primary-50"
+                className="group flex h-full flex-col rounded-xl border border-t-4 border-gray-200 border-t-tone-500 bg-white p-6 transition-colors duration-150 hover:border-tone-600 hover:bg-tone-50"
               >
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary-100 text-primary-800">
+                <span className="icon-chip h-14 w-14">
                   <ServiceIcon icon={service.icon} className="h-7 w-7" />
                 </span>
                 <h2 className="mt-5 text-2xl font-bold text-gray-900">{service.title}</h2>
                 <p className="mt-2 flex-1 text-gray-700">{service.short}</p>
-                <span className="mt-5 inline-flex items-center gap-1.5 font-semibold text-primary-700">
+                <span className="mt-5 inline-flex items-center gap-1.5 font-semibold text-tone-700">
                   See what is included
                   <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true" />
                 </span>

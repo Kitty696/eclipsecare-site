@@ -20,10 +20,13 @@ interface PageHeaderProps {
  */
 export default function PageHeader({ title, intro, trail = [], children }: PageHeaderProps) {
   return (
-    <header className="relative overflow-hidden bg-primary-50">
-      {/* Crescent echoing the logo */}
-      <div className="pointer-events-none absolute -right-16 -top-28 h-72 w-72 rounded-full bg-primary-200/70" aria-hidden="true" />
-      <div className="pointer-events-none absolute -right-32 -top-20 h-72 w-72 rounded-full bg-primary-50" aria-hidden="true" />
+    <header className="relative overflow-hidden border-b-4 border-tone-500 bg-tone-50">
+      {/* The eclipse from the logo, in the page's colour: a disc passing in front of a warm sun. */}
+      <div className="decor pointer-events-none absolute -right-10 -top-24 hidden h-80 w-80 sm:block" aria-hidden="true">
+        <div className="absolute right-24 top-16 h-56 w-56 rounded-full bg-accent-300" />
+        <div className="absolute right-0 top-0 h-72 w-72 rounded-full bg-tone-200" />
+        <div className="absolute -right-10 -top-6 h-72 w-72 rounded-full bg-tone-50" />
+      </div>
       <div className="page-container relative py-12 lg:py-16">
         <nav aria-label="Breadcrumb" className="mb-5">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-gray-600">

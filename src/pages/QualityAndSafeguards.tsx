@@ -36,10 +36,10 @@ function QualityAndSafeguards() {
       <div className="page-container grid gap-x-16 gap-y-10 py-14 lg:grid-cols-[16rem_1fr] lg:py-20">
         <nav aria-label="On this page" className="self-start lg:sticky lg:top-28">
           <h2 className="text-sm font-semibold text-gray-600">On this page</h2>
-          <ul className="mt-3 space-y-1 border-l-2 border-primary-200">
+          <ul className="mt-3 space-y-1 border-l-2 border-tone-200">
             {sections.map((section) => (
               <li key={section.id}>
-                <a href={`#${section.id}`} className="-ml-0.5 block border-l-2 border-transparent py-1.5 pl-4 text-gray-800 hover:border-primary-700 hover:text-primary-900">
+                <a href={`#${section.id}`} className="-ml-0.5 block border-l-2 border-transparent py-1.5 pl-4 text-gray-800 hover:border-tone-600 hover:text-tone-900">
                   {section.label}
                 </a>
               </li>

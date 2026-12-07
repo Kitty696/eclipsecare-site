@@ -1,4 +1,4 @@
-import { lazy, useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
 import Layout from './components/Layout';
@@ -50,7 +50,8 @@ const Portal = lazy(() => import('./pages/Portal'));
 const Admin = lazy(() => import('./pages/Admin'));
 const Login = lazy(() => import('./pages/Login'));
 const Signup = lazy(() => import('./pages/Signup'));
-const AnalyticsDashboard = lazy(() => import('./pages/AnalyticsDashboard'));
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
+const ResetPassword = lazy(() => import('./pages/ResetPassword'));
 
 function App() {
   useEffect(() => {
@@ -70,39 +71,45 @@ function App() {
   return (
     <>
       <ScrollToTop />
-      <Routes>
-        <Route element={<Layout />}>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/services/:slug" element={<ServicePage />} />
-          <Route path="/getting-started" element={<GettingStarted />} />
-          <Route path="/referrals" element={<Referrals />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/your-rights" element={<YourRights />} />
-          <Route path="/feedback-and-complaints" element={<FeedbackAndComplaints />} />
-          <Route path="/quality-and-safeguards" element={<QualityAndSafeguards />} />
-          <Route path="/emergency" element={<Emergency />} />
-          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-          <Route path="/terms-of-use" element={<TermsOfUse />} />
-          <Route path="/easy-read" element={<EasyRead />} />
-          <Route path="/accessibility" element={<Accessibility />} />
+      {/* Only the signed-in area ever waits here; public pages arrive ready-made. */}
+      <Suspense fallback={null}>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/services/:slug" element={<ServicePage />} />
+            <Route path="/getting-started" element={<GettingStarted />} />
+            <Route path="/referrals" element={<Referrals />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/your-rights" element={<YourRights />} />
+            <Route path="/feedback-and-complaints" element={<FeedbackAndComplaints />} />
+            <Route path="/quality-and-safeguards" element={<QualityAndSafeguards />} />
+            <Route path="/emergency" element={<Emergency />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/terms-of-use" element={<TermsOfUse />} />
+            <Route path="/easy-read" element={<EasyRead />} />
+            <Route path="/accessibility" element={<Accessibility />} />
 
-          <Route element={<AccountArea />}>
-            <Route path="/portal" element={<Portal />} />
-            <Route path="/admin" element={<Admin />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/signup" element={<Signup />} />
-            <Route path="/analytics" element={<AnalyticsDashboard />} />
+            {redirects.map(([from, to]) => (
+              <Route key={from} path={from} element={<Navigate to={to} replace />} />
+            ))}
+            <Route path="/analytics" element={<Navigate to="/admin/analytics" replace />} />
+
+            <Route path="*" element={<NotFound />} />
           </Route>
 
-          {redirects.map(([from, to]) => (
-            <Route key={from} path={from} element={<Navigate to={to} replace />} />
-          ))}
-
-          <Route path="*" element={<NotFound />} />
-        </Route>
-      </Routes>
+          {/* The signed-in area has its own, quieter frame. */}
+          <Route element={<AccountArea />}>
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
+            <Route path="/portal/*" element={<Portal />} />
+            <Route path="/admin/*" element={<Admin />} />
+          </Route>
+        </Routes>
+      </Suspense>
       <CookieConsent />
       <PageViewTracker />
     </>

@@ -7,6 +7,7 @@ import ServiceIcon from './ServiceIcon';
 import AccessibilityMenu from './AccessibilityMenu';
 import { servicePath, services } from '../data/services';
 import { site } from '../config/site';
+import { needTone } from '../config/tones';
 
 const plainLinks = [
   { label: 'How it works', path: '/getting-started' },
@@ -101,12 +102,12 @@ function MainNav() {
                 <div id="services-menu" className="page-enter absolute left-0 top-full z-50 mt-2 w-[40rem] rounded-xl bg-white p-3 shadow-2xl">
                   <ul className="grid grid-cols-2 gap-1">
                     {services.map((service) => (
-                      <li key={service.slug}>
+                      <li key={service.slug} data-tone={needTone[service.need]}>
                         <NavLink
                           to={servicePath(service.slug)}
-                          className={({ isActive }) => `flex gap-3 rounded-lg p-3 hover:bg-primary-50 ${isActive ? 'bg-primary-50' : ''}`}
+                          className={({ isActive }) => `flex gap-3 rounded-lg p-3 hover:bg-tone-50 ${isActive ? 'bg-tone-50' : ''}`}
                         >
-                          <span className="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-800">
+                          <span className="icon-chip mt-0.5 h-9 w-9">
                             <ServiceIcon icon={service.icon} className="h-5 w-5" />
                           </span>
                           <span>
@@ -162,14 +163,14 @@ function MainNav() {
               <p className="pb-1 pt-5 text-sm font-semibold text-gray-600">Services</p>
               <ul className="grid gap-1 sm:grid-cols-2">
                 {services.map((service) => (
-                  <li key={service.slug}>
+                  <li key={service.slug} data-tone={needTone[service.need]}>
                     <NavLink
                       to={servicePath(service.slug)}
                       className={({ isActive }) =>
-                        `flex min-h-[3rem] items-center gap-3 rounded-lg px-2 py-2 font-semibold text-gray-900 ${isActive ? 'bg-primary-50' : ''}`
+                        `flex min-h-[3rem] items-center gap-3 rounded-lg px-2 py-2 font-semibold text-gray-900 ${isActive ? 'bg-tone-50' : ''}`
                       }
                     >
-                      <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-800">
+                      <span className="icon-chip h-9 w-9">
                         <ServiceIcon icon={service.icon} className="h-5 w-5" />
                       </span>
                       {service.title}

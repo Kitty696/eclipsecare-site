@@ -62,7 +62,7 @@ function Referrals() {
             <h2 id="next-heading" className="text-2xl font-bold text-gray-900">
               What happens next
             </h2>
-            <ol className="mt-5 list-decimal space-y-3 pl-6 text-lg text-gray-800 marker:font-bold marker:text-primary-700">
+            <ol className="mt-5 list-decimal space-y-3 pl-6 text-lg text-gray-800 marker:font-bold marker:text-tone-700">
               <li>We call or email you to talk about what the participant is looking for.</li>
               <li>We tell you whether we can help and when we could start.</li>
               <li>If everyone is happy to go ahead, we arrange a first conversation with the participant.</li>
@@ -73,7 +73,7 @@ function Referrals() {
             <h2 id="helpful-heading" className="text-2xl font-bold text-gray-900">
               Useful to tell us
             </h2>
-            <ul className="mt-5 list-disc space-y-2 pl-6 text-gray-800 marker:text-primary-500">
+            <ul className="mt-5 list-disc space-y-2 pl-6 text-gray-800 marker:text-tone-600">
               {helpful.map((item) => (
                 <li key={item}>{item}</li>
               ))}

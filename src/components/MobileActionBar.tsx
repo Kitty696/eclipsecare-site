@@ -5,7 +5,7 @@ import { site } from '../config/site';
 
 /** The bar is left off the signed-in pages, where it would get in the way. */
 export const hasActionBar = (pathname: string) =>
-  !['/portal', '/admin', '/login', '/signup', '/analytics'].some((p) => pathname.startsWith(p));
+  !['/portal', '/admin', '/login', '/signup', '/analytics', '/forgot-password', '/reset-password'].some((p) => pathname.startsWith(p));
 
 /**
  * On phones, the three ways to reach us stay within thumb reach at the

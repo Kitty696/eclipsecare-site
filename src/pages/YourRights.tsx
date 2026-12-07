@@ -53,7 +53,7 @@ function YourRights() {
           </h2>
           <ul className="mt-8 grid gap-5 md:grid-cols-2">
             {rights.map((right) => (
-              <li key={right.title} className="rounded-xl bg-primary-50 p-6">
+              <li key={right.title} className="rounded-xl border-t-4 border-tone-500 bg-tone-50 p-6">
                 <h3 className="text-xl font-bold text-gray-900">{right.title}</h3>
                 <p className="mt-2 text-gray-800">{right.text}</p>
               </li>
@@ -66,7 +66,7 @@ function YourRights() {
             <h2 id="part-heading" className="section-heading">
               What we ask of you
             </h2>
-            <ul className="mt-6 list-disc space-y-2.5 pl-6 text-lg text-gray-800 marker:text-primary-500">
+            <ul className="mt-6 list-disc space-y-2.5 pl-6 text-lg text-gray-800 marker:text-tone-600">
               <li>Treat our workers with respect, as they must treat you.</li>
               <li>Tell us when your needs or your plan change.</li>
               <li>Let us know as early as you can if you need to cancel or move a support.</li>

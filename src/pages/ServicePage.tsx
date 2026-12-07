@@ -7,6 +7,7 @@ import EnquiryForm from '../components/EnquiryForm';
 import NotFound from './NotFound';
 import { servicePath, services } from '../data/services';
 import { optional, site } from '../config/site';
+import { needTone } from '../config/tones';
 
 function ServicePage() {
   const { slug } = useParams();
@@ -30,7 +31,7 @@ function ServicePage() {
             <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
               {service.examples.map((example) => (
                 <li key={example} className="flex gap-3 text-gray-800">
-                  <Check className="mt-1 h-5 w-5 flex-shrink-0 text-success-600" aria-hidden="true" />
+                  <Check className="mt-1 h-5 w-5 flex-shrink-0 text-tone-600" aria-hidden="true" />
                   {example}
                 </li>
               ))}
@@ -44,7 +45,7 @@ function ServicePage() {
             </h2>
             <ul className="mt-6 space-y-4">
               {service.goodToKnow.map((point) => (
-                <li key={point} className="border-l-4 border-primary-200 pl-5 text-lg text-gray-800">
+                <li key={point} className="border-l-4 border-tone-500 pl-5 text-lg text-gray-800">
                   {point}
                 </li>
               ))}
@@ -93,7 +94,7 @@ function ServicePage() {
         </div>
 
         <aside className="self-start lg:sticky lg:top-28" aria-label={`Talk to us about ${service.title.toLowerCase()}`}>
-          <div className="rounded-xl bg-primary-900 p-7 text-white">
+          <div className="rounded-xl border-t-[6px] border-tone-500 bg-primary-900 p-7 text-white">
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-accent-400">
               <ServiceIcon icon={service.icon} className="h-7 w-7" />
             </span>
@@ -123,7 +124,7 @@ function ServicePage() {
         </aside>
       </div>
 
-      <section id="message" tabIndex={-1} className="bg-primary-50 py-14 lg:py-20" aria-labelledby="message-heading">
+      <section id="message" tabIndex={-1} className="bg-tone-50 py-14 lg:py-20" aria-labelledby="message-heading">
         <div className="page-container">
           <div className="mx-auto max-w-3xl rounded-xl bg-white p-6 shadow-lg sm:p-10">
             <h2 id="message-heading" className="section-heading">
@@ -142,9 +143,9 @@ function ServicePage() {
           </h2>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((item) => (
-              <li key={item.slug}>
-                <Link to={servicePath(item.slug)} className="flex min-h-[4rem] items-center gap-3 rounded-lg border border-gray-200 p-4 font-semibold text-gray-900 transition-colors duration-150 hover:border-primary-700 hover:bg-primary-50">
-                  <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-800">
+              <li key={item.slug} data-tone={needTone[item.need]}>
+                <Link to={servicePath(item.slug)} className="flex min-h-[4rem] items-center gap-3 rounded-lg border border-gray-200 p-4 font-semibold text-gray-900 transition-colors duration-150 hover:border-tone-600 hover:bg-tone-50">
+                  <span className="icon-chip h-10 w-10">
                     <ServiceIcon icon={item.icon} className="h-5 w-5" />
                   </span>
                   {item.title}

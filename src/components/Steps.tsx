@@ -11,7 +11,7 @@ export default function Steps({ steps, tone = 'light' }: { steps: Step[]; tone?:
         <li key={step.title} className="flex gap-4 sm:block">
           <span
             className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full text-xl font-bold ${
-              tone === 'tint' ? 'bg-primary-700 text-white' : 'bg-primary-100 text-primary-800'
+              tone === 'tint' ? 'bg-tone-700 text-white' : 'bg-tone-100 text-tone-700'
             }`}
             aria-hidden="true"
           >

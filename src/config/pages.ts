@@ -7,6 +7,7 @@
  */
 import { services, servicePath } from '../data/services';
 import { site } from './site';
+import { needTone, type Tone } from './tones';
 
 export interface PageMeta {
   title: string;
@@ -17,6 +18,8 @@ export interface PageMeta {
   crumb?: string;
   /** The file in src/pages that draws the page, so it can be fetched early. */
   module?: string;
+  /** The page's topic colour (see src/config/tones.ts). Slate if left out. */
+  tone?: Tone;
 }
 
 type PageEntry = Omit<PageMeta, 'index'>;
@@ -41,6 +44,7 @@ const publicPages: Record<string, PageEntry> = {
       'How to start with Eclipsecare or switch from another NDIS provider: what happens, what to have ready and what a service agreement covers.',
     crumb: 'How it works',
     module: 'GettingStarted',
+    tone: 'blue',
   },
   '/referrals': {
     title: 'Make a referral | Eclipsecare',
@@ -48,6 +52,7 @@ const publicPages: Record<string, PageEntry> = {
       'Refer an NDIS participant to Eclipsecare. For support coordinators, local area coordinators, plan managers, families and carers.',
     crumb: 'Make a referral',
     module: 'Referrals',
+    tone: 'blue',
   },
   '/about': {
     title: 'About Eclipsecare | Registered NDIS provider',
@@ -55,12 +60,14 @@ const publicPages: Record<string, PageEntry> = {
       'Eclipsecare is a registered NDIS provider based in Pyrmont, Sydney, supporting people with disability at home and in the community.',
     crumb: 'About',
     module: 'About',
+    tone: 'blue',
   },
   '/contact': {
     title: 'Contact Eclipsecare | NDIS provider, Pyrmont NSW',
     description: `Contact Eclipsecare on ${site.phone} or ${site.email}, send a message or book a free consultation. Office in Pyrmont, Sydney, by appointment.`,
     crumb: 'Contact',
     module: 'Contact',
+    tone: 'blue',
   },
   '/your-rights': {
     title: 'Your rights | Eclipsecare',
@@ -68,6 +75,7 @@ const publicPages: Record<string, PageEntry> = {
       'Your rights as an NDIS participant: respect, choice, safety, privacy, clear information, advocacy and the right to complain.',
     crumb: 'Your rights',
     module: 'YourRights',
+    tone: 'plum',
   },
   '/feedback-and-complaints': {
     title: 'Feedback and complaints | Eclipsecare',
@@ -75,6 +83,7 @@ const publicPages: Record<string, PageEntry> = {
       'How to give feedback or make a complaint about Eclipsecare, what happens next, and how to contact the NDIS Quality and Safeguards Commission.',
     crumb: 'Feedback and complaints',
     module: 'FeedbackAndComplaints',
+    tone: 'plum',
   },
   '/quality-and-safeguards': {
     title: 'Quality and safeguards | Eclipsecare',
@@ -82,18 +91,21 @@ const publicPages: Record<string, PageEntry> = {
       'How NDIS supports are kept safe: registration and audits, the NDIS Code of Conduct, worker screening, incident handling and privacy.',
     crumb: 'Quality and safeguards',
     module: 'QualityAndSafeguards',
+    tone: 'plum',
   },
   '/emergency': {
     title: 'In an emergency | Eclipsecare',
     description: 'What to do in an emergency: call 000 first. Urgent contact details for Eclipsecare and other help lines.',
     crumb: 'In an emergency',
     module: 'Emergency',
+    tone: 'red',
   },
   '/easy-read': {
     title: 'Easy Read | Eclipsecare',
     description: 'An Easy Read guide to Eclipsecare: who we are, how we can help, your rights and how to contact us.',
     crumb: 'Easy Read',
     module: 'EasyRead',
+    tone: 'plum',
   },
   '/accessibility': {
     title: 'Accessibility | Eclipsecare',
@@ -101,6 +113,7 @@ const publicPages: Record<string, PageEntry> = {
       'How to make the Eclipsecare website easier to use, other ways to contact us, and how to tell us about a barrier.',
     crumb: 'Accessibility',
     module: 'Accessibility',
+    tone: 'plum',
   },
   '/privacy-policy': {
     title: 'Privacy policy | Eclipsecare',
@@ -118,11 +131,22 @@ const publicPages: Record<string, PageEntry> = {
 
 /** Signed-in pages: they have a tab title but are kept out of search results. */
 const accountPages: Record<string, string> = {
-  '/portal': 'Participant portal | Eclipsecare',
-  '/admin': 'Admin | Eclipsecare',
   '/login': 'Sign in | Eclipsecare',
   '/signup': 'Create an account | Eclipsecare',
-  '/analytics': 'Website analytics | Eclipsecare',
+  '/forgot-password': 'Reset your password | Eclipsecare',
+  '/reset-password': 'Choose a new password | Eclipsecare',
+  '/portal': 'Participant portal | Eclipsecare',
+  '/portal/documents': 'Documents | Eclipsecare portal',
+  '/portal/requests': 'Requests | Eclipsecare portal',
+  '/portal/agreements': 'Agreements and policies | Eclipsecare portal',
+  '/portal/details': 'My details | Eclipsecare portal',
+  '/admin': 'Admin | Eclipsecare',
+  '/admin/enquiries': 'Website enquiries | Eclipsecare admin',
+  '/admin/requests': 'Participant requests | Eclipsecare admin',
+  '/admin/participants': 'Participants | Eclipsecare admin',
+  '/admin/agreements': 'Agreements | Eclipsecare admin',
+  '/admin/documents': 'Documents | Eclipsecare admin',
+  '/admin/analytics': 'Website visits | Eclipsecare admin',
 };
 
 const notFound: PageMeta = {
@@ -149,6 +173,7 @@ export function getPageMeta(pathname: string): PageMeta {
       description: `${service.intro} Eclipsecare, registered NDIS provider.`,
       crumb: service.title,
       module: 'ServicePage',
+      tone: needTone[service.need],
       index: true,
     };
   }
@@ -182,4 +207,9 @@ export function breadcrumbs(pathname: string): { name: string; url: string }[] {
   const meta = getPageMeta(path);
   if (meta.crumb) trail.push({ name: meta.crumb, url: canonicalUrl(path) });
   return trail;
+}
+
+/** The topic colour of a page, for the page frame to apply. */
+export function pageTone(pathname: string): Tone {
+  return getPageMeta(pathname).tone ?? 'slate';
 }

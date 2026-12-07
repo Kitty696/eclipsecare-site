@@ -99,7 +99,7 @@ function HomePage() {
       </section>
 
       {/* How it works */}
-      <section className="py-16 lg:py-24" aria-labelledby="start-heading">
+      <section data-tone="blue" className="py-16 lg:py-24" aria-labelledby="start-heading">
         <div className="page-container">
           <h2 id="start-heading" className="section-heading">
             How getting started works
@@ -132,8 +132,8 @@ function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="relative overflow-hidden rounded-xl bg-primary-100 p-8 sm:p-10">
-            <div className="pointer-events-none absolute -right-20 -top-28 h-64 w-64 rounded-full bg-primary-200" aria-hidden="true" />
+          <div data-tone="blue" className="relative overflow-hidden rounded-xl bg-tone-100 p-8 sm:p-10">
+            <div className="decor pointer-events-none absolute -right-20 -top-28 h-64 w-64 rounded-full bg-tone-200" aria-hidden="true" />
             <h2 className="relative text-2xl font-bold text-gray-900 md:text-3xl">For support coordinators and referrers</h2>
             <p className="relative mt-3 max-w-md text-gray-800">
               Send us a referral in a couple of minutes. We will call you back to talk about fit and availability.
@@ -151,7 +151,7 @@ function HomePage() {
       </section>
 
       {/* Safeguards and registration */}
-      <section className="border-t border-gray-200 py-16 lg:py-24" aria-labelledby="safeguards-heading">
+      <section data-tone="plum" className="bg-tone-50 py-16 lg:py-24" aria-labelledby="safeguards-heading">
         <div className="page-container grid gap-x-16 gap-y-12 lg:grid-cols-2">
           <div>
             <h2 id="safeguards-heading" className="section-heading">
@@ -161,7 +161,9 @@ function HomePage() {
             <ul className="mt-8 space-y-7">
               {safeguards.map((item) => (
                 <li key={item.title} className="flex gap-4">
-                  <ShieldCheck className="mt-1 h-6 w-6 flex-shrink-0 text-primary-600" aria-hidden="true" />
+                  <span className="icon-chip h-11 w-11">
+                    <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+                  </span>
                   <div>
                     <h3 className="text-xl font-bold text-gray-900">{item.title}</h3>
                     <p className="mt-1 text-gray-700">{item.text}</p>
@@ -176,7 +178,7 @@ function HomePage() {
             </p>
           </div>
 
-          <div className="panel self-start">
+          <div className="self-start rounded-lg border-t-4 border-tone-500 bg-white p-6 shadow-lg sm:p-8">
             <h3 className="text-xl font-bold text-gray-900">Registration details</h3>
             <dl className="fact-list mt-4 border-gray-300">
               <div>

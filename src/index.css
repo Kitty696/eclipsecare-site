@@ -4,6 +4,90 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Topic colours. Each page (and some cards) carries a data-tone attribute, and
+   every "tone-…" colour class then takes its colour from the matching set below.
+   Text uses 700 or 900, icons 600, tinted backgrounds 50 or 100. */
+:root,
+[data-tone='slate'] {
+  --tone-50: 244 247 251; /* #f4f7fb */
+  --tone-100: 230 238 248; /* #e6eef8 */
+  --tone-200: 207 220 238; /* #cfdcee */
+  --tone-500: 88 116 155; /* #58749b */
+  --tone-600: 68 95 132; /* #445f84 */
+  --tone-700: 57 79 111; /* #394f6f */
+  --tone-900: 28 42 64; /* #1c2a40 */
+}
+
+[data-tone='blue'] {
+  --tone-50: 238 245 253; /* #eef5fd */
+  --tone-100: 219 233 250; /* #dbe9fa */
+  --tone-200: 181 210 244; /* #b5d2f4 */
+  --tone-500: 63 131 209; /* #3f83d1 */
+  --tone-600: 42 105 179; /* #2a69b3 */
+  --tone-700: 32 84 143; /* #20548f */
+  --tone-900: 20 50 86; /* #143256 */
+}
+
+[data-tone='teal'] {
+  --tone-50: 237 248 246; /* #edf8f6 */
+  --tone-100: 213 238 233; /* #d5eee9 */
+  --tone-200: 166 220 210; /* #a6dcd2 */
+  --tone-500: 42 148 133; /* #2a9485 */
+  --tone-600: 30 122 110; /* #1e7a6e */
+  --tone-700: 23 98 90; /* #17625a */
+  --tone-900: 14 61 56; /* #0e3d38 */
+}
+
+[data-tone='coral'] {
+  --tone-50: 253 243 239; /* #fdf3ef */
+  --tone-100: 251 227 218; /* #fbe3da */
+  --tone-200: 245 195 177; /* #f5c3b1 */
+  --tone-500: 217 98 61; /* #d9623d */
+  --tone-600: 187 77 45; /* #bb4d2d */
+  --tone-700: 154 62 36; /* #9a3e24 */
+  --tone-900: 92 37 21; /* #5c2515 */
+}
+
+[data-tone='amber'] {
+  --tone-50: 255 249 235; /* #fff9eb */
+  --tone-100: 254 239 199; /* #feefc7 */
+  --tone-200: 253 223 143; /* #fddf8f */
+  --tone-500: 227 158 26; /* #e39e1a */
+  --tone-600: 166 108 8; /* #a66c08 */
+  --tone-700: 133 84 8; /* #855408 */
+  --tone-900: 79 50 12; /* #4f320c */
+}
+
+[data-tone='green'] {
+  --tone-50: 240 247 238; /* #f0f7ee */
+  --tone-100: 220 237 216; /* #dcedd8 */
+  --tone-200: 184 219 176; /* #b8dbb0 */
+  --tone-500: 74 150 70; /* #4a9646 */
+  --tone-600: 58 122 55; /* #3a7a37 */
+  --tone-700: 47 99 45; /* #2f632d */
+  --tone-900: 27 60 28; /* #1b3c1c */
+}
+
+[data-tone='plum'] {
+  --tone-50: 247 241 250; /* #f7f1fa */
+  --tone-100: 236 223 244; /* #ecdff4 */
+  --tone-200: 214 189 232; /* #d6bde8 */
+  --tone-500: 147 88 183; /* #9358b7 */
+  --tone-600: 122 65 157; /* #7a419d */
+  --tone-700: 99 52 127; /* #63347f */
+  --tone-900: 59 31 76; /* #3b1f4c */
+}
+
+[data-tone='red'] {
+  --tone-50: 253 241 239; /* #fdf1ef */
+  --tone-100: 250 223 219; /* #fadfdb */
+  --tone-200: 243 189 182; /* #f3bdb6 */
+  --tone-500: 200 70 58; /* #c8463a */
+  --tone-600: 174 46 36; /* #ae2e24 */
+  --tone-700: 143 36 28; /* #8f241c */
+  --tone-900: 90 26 21; /* #5a1a15 */
+}
+
 @layer base {
   html {
     /* 17px base: body copy stays comfortably readable for low-vision readers. */
@@ -116,6 +200,11 @@
     @apply btn-secondary;
   }
 
+  /* A smaller button for actions inside a list row (still 44px tall). */
+  .btn-quiet {
+    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-[0.95rem] font-semibold leading-tight transition-colors duration-150;
+  }
+
   /* Links */
   .link {
     @apply font-semibold text-primary-700 underline decoration-primary-300 decoration-2 hover:text-primary-900 hover:decoration-primary-700;
@@ -135,15 +224,20 @@
   }
 
   .tile {
-    @apply block rounded-lg border border-gray-200 bg-white p-6 transition-colors duration-150 hover:border-primary-500;
+    @apply block rounded-lg border border-gray-200 bg-white p-6 transition-colors duration-150 hover:border-tone-500;
   }
 
   .panel {
-    @apply rounded-lg bg-primary-50 p-6 sm:p-8;
+    @apply rounded-lg bg-tone-50 p-6 sm:p-8;
   }
 
   .callout {
-    @apply rounded-lg border-l-4 border-primary-600 bg-primary-50 p-5;
+    @apply rounded-lg border-l-4 border-tone-600 bg-tone-50 p-5;
+  }
+
+  /* A round tinted seat for an icon, in the topic colour. */
+  .icon-chip {
+    @apply flex flex-shrink-0 items-center justify-center rounded-full bg-tone-100 text-tone-700;
   }
 
   .callout-urgent {
@@ -268,11 +362,11 @@
 }
 
 .prose-page ul {
-  @apply list-disc space-y-2 pl-6 marker:text-primary-500;
+  @apply list-disc space-y-2 pl-6 marker:text-tone-600;
 }
 
 .prose-page ol {
-  @apply list-decimal space-y-2 pl-6 marker:font-semibold marker:text-primary-700;
+  @apply list-decimal space-y-2 pl-6 marker:font-semibold marker:text-tone-700;
 }
 
 .prose-page a {
@@ -487,6 +581,22 @@ html.sp summary {
 }
 
 /* Higher contrast: black on white, white on black, heavier borders. */
+html.hc,
+html.hc [data-tone] {
+  --tone-50: 255 255 255;
+  --tone-100: 255 255 255;
+  --tone-200: 0 0 0;
+  --tone-500: 0 0 0;
+  --tone-600: 0 0 0;
+  --tone-700: 0 0 0;
+  --tone-900: 0 0 0;
+}
+
+/* Purely decorative shapes are dropped. */
+html.hc .decor {
+  display: none !important;
+}
+
 html.hc body,
 html.hc [class*='text-gray-5'],
 html.hc [class*='text-gray-6'],
@@ -604,4 +714,9 @@ html.hc [aria-hidden='true'][class*='rounded-full'][class*='pointer-events-none'
     font-weight: normal;
     font-size: 0.85em;
   }
+}
+
+/* The emergency page stays plain: no decoration competing with the phone numbers. */
+[data-tone='red'] > header .decor {
+  display: none;
 }

@@ -3,17 +3,23 @@
 // Eclipsecare design tokens.
 // The palette comes from the logo: slate navy (#394F6F) and ice blue (#D5E6FF),
 // with one warm accent used sparingly for emphasis and keyboard focus.
-// Every colour used on the site should come from one of the five scales below:
+// Every colour used on the site should come from one of the scales below:
 //   primary – brand navy (buttons, links, headings on tints)
 //   accent  – warm amber (highlights, cautions, focus rings)
 //   success – eucalyptus green (confirmations, "do" lists)
 //   error   – brick red (emergencies, warnings, "don't" lists)
 //   gray    – navy-tinted neutrals (text, borders, backgrounds)
+//   tone    – the topic colour of the current page or card (see src/config/tones.ts).
+//             It is for tints, icons and accents only: 50/100 backgrounds, 200/500
+//             borders and shapes, 600 icons, 700/900 text and solid fills.
+const tone = (shade) => `rgb(var(--tone-${shade}) / <alpha-value>)`;
+
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
+        tone: { 50: tone(50), 100: tone(100), 200: tone(200), 500: tone(500), 600: tone(600), 700: tone(700), 900: tone(900) },
         primary: {
           50: '#f4f7fb',
           100: '#e6eef8',

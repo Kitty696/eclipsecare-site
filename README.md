@@ -38,6 +38,24 @@ The participant portal, the message forms and the cookie-consent log use Supabas
 `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to be set. The public pages do not depend on
 Supabase: they still load if it is unavailable, and a form that cannot save offers email instead.
 
+The database needs the two 2026 scripts in `supabase/migrations/` run once, in date order, in
+the Supabase SQL Editor. `ADMIN_SETUP.md` has the steps, how to make an account an admin, and
+the sign-in settings the portal relies on. The scripts dated 2025 are the earlier history and
+do not need running again.
+
+## The portal and admin area
+
+Sign-in pages, the participant portal (`/portal`) and the admin area (`/admin`) share one frame,
+`src/components/AccountArea.tsx`, which is separate from the public site so that none of their
+code is downloaded by ordinary visitors.
+
+- A participant sees only their own documents, requests, confirmations and details. That is
+  enforced by the database's access rules, not by the pages.
+- Admin rights are given in the Supabase dashboard only. The website cannot grant them.
+- Uploaded files live in a private storage bucket, in a folder per person, and are opened through
+  links that last one minute.
+- `CUSTOMER_PORTAL_GUIDE.md` describes the portal for participants.
+
 ## The rule for content
 
 Only publish what is true today and could be shown to an auditor. In particular:
@@ -61,6 +79,11 @@ Only publish what is true today and could be shown to an auditor. In particular:
 | Easy Read page | `src/pages/EasyRead.tsx` |
 | Message and referral form, feedback form | `src/components/EnquiryForm.tsx`, `src/components/FeedbackForm.tsx` |
 | Header and menus, footer | `src/components/MainNav.tsx`, `src/components/Footer.tsx` |
+| Sign-in pages | `src/pages/Login.tsx`, `Signup.tsx`, `ForgotPassword.tsx`, `ResetPassword.tsx` |
+| Participant portal pages | `src/pages/Portal.tsx` and `src/pages/portal/` |
+| Admin pages | `src/pages/Admin.tsx` and `src/pages/admin/` |
+| Portal wording: document types, urgency, request status, the four agreements | `src/lib/portal.ts` |
+| Which colour each page and service uses | `tone` in `src/config/pages.ts`, `src/config/tones.ts` |
 | Page addresses | `src/App.tsx` |
 | Redirects from old addresses | `src/config/redirects.ts` |
 | Each page's tab title and search description | `src/config/pages.ts` |
@@ -96,7 +119,7 @@ unused files out of it.
 ## Messages from the website
 
 The message, referral and feedback forms save to the `enquiries` table in Supabase
-(`supabase/migrations/20261206120000_create_enquiries.sql`). Messages show up in the admin portal
+(`supabase/migrations/20261206120000_create_enquiries.sql`). Messages show up in the admin area
 under "Website enquiries". Anyone can send a message; only admins can read them.
 
 If saving fails, the visitor is shown their message ready to send by email instead, so an
@@ -104,8 +127,27 @@ enquiry is never silently lost.
 
 ## Design rules
 
-- Colours come from five scales only: `primary` (brand navy, from the logo), `accent` (amber),
+- Colours come from five fixed scales: `primary` (brand navy, from the logo), `accent` (amber),
   `success` (green), `error` (red) and `gray`. Do not add other Tailwind colour families.
+- On top of those, each page has one **topic colour**, used through the `tone` scale
+  (`bg-tone-50`, `text-tone-700`, `border-tone-500` and so on). A section picks its colour with
+  `data-tone="…"`, and everything inside follows. The colours are defined once at the top of
+  `src/index.css`:
+
+  | Tone | Used for |
+  | --- | --- |
+  | teal | Support at home: personal care, household tasks. Documents in the portal |
+  | coral | Getting out: community participation, transport. Requests in the portal |
+  | amber | Supported independent living |
+  | green | Life skills |
+  | blue | Support coordination, and the "working with us" pages. My details in the portal |
+  | plum | Your rights and safety pages. Agreements in the portal |
+  | red | The emergency page only |
+  | slate | Everything else |
+
+  Within a tone, text uses 700 or 900, icons 600, backgrounds 50 or 100, and borders and shapes
+  200 or 500. Those pairings were checked for contrast; other pairings were not. Buttons and
+  links stay navy and amber on every page. High-contrast mode turns every tone black and white.
 - Red is reserved for emergencies and errors. Amber is for the main call to action on dark
   backgrounds and for keyboard focus.
 - Every inner page starts with `<PageHeader title="…" intro="…" />`.

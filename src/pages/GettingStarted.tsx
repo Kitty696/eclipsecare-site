@@ -59,7 +59,7 @@ function GettingStarted() {
           </h2>
           <ul className="mt-8 grid gap-5 lg:grid-cols-3">
             {situations.map((item) => (
-              <li key={item.title} className="rounded-xl bg-primary-50 p-6">
+              <li key={item.title} className="rounded-xl border-t-4 border-tone-500 bg-tone-50 p-6">
                 <h3 className="text-xl font-bold text-gray-900">{item.title}</h3>
                 <p className="mt-2 text-gray-800">{item.text}</p>
               </li>
@@ -73,7 +73,7 @@ function GettingStarted() {
               What to have ready
             </h2>
             <p className="section-intro">None of this is essential for a first conversation, but it helps.</p>
-            <ul className="mt-6 list-disc space-y-2.5 pl-6 text-lg text-gray-800 marker:text-primary-500">
+            <ul className="mt-6 list-disc space-y-2.5 pl-6 text-lg text-gray-800 marker:text-tone-600">
               {haveReady.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -88,7 +88,7 @@ function GettingStarted() {
               Before support starts, we give you a written service agreement. Take your time with it, and ask someone you trust to
               read it with you if you like. It covers:
             </p>
-            <ul className="mt-6 list-disc space-y-2.5 pl-6 text-lg text-gray-800 marker:text-primary-500">
+            <ul className="mt-6 list-disc space-y-2.5 pl-6 text-lg text-gray-800 marker:text-tone-600">
               {agreementCovers.map((item) => (
                 <li key={item}>{item}</li>
               ))}
