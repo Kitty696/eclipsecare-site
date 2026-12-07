@@ -1,0 +1,13 @@
+// Settings for publishing on Cloudflare. They let Cloudflare build and serve the
+// site whichever way the project is created there (as a Worker or through Pages).
+{
+  "name": "eclipsecare-site",
+  "compatibility_date": "2026-12-01",
+  // Build the site before each publish.
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    // Addresses that are not files (the portal, sign-in) are handled by the app itself.
+    "not_found_handling": "single-page-application"
+  }
+}

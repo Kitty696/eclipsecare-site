@@ -10,27 +10,27 @@ npm run dev      # local preview
 npm run build    # production build in dist/
 ```
 
-## Publishing (Cloudflare Pages)
+## Publishing (Cloudflare)
 
-The site is built and published by Cloudflare Pages from this repository. Every change merged
-into `main` is live about a minute later; other branches and pull requests get their own
-preview address.
+The site is built and published by Cloudflare from this repository. Every change to `main` is
+live about a minute later.
 
-Settings for the Pages project:
+It can be set up in Cloudflare either way, and `wrangler.jsonc` and the settings below cover both:
 
-| Setting | Value |
-| --- | --- |
-| Production branch | `main` |
-| Framework preset | React (Vite), or None |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-| Environment variables | `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (Production and Preview) |
+| | As a Worker ("Import a repository") | As a Pages project |
+| --- | --- | --- |
+| Project name | must stay `eclipsecare-site` | any |
+| Build command | `npm run build` | `npm run build` |
+| Deploy command | `npx wrangler deploy` | (none) |
+| Build output directory | (read from `wrangler.jsonc`) | `dist` |
+| Build variables | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | the same |
 
-The two variables are read when the site is built, so after changing them use "Retry deployment".
-Without them the public pages still work and forms offer email instead, but the portal does not load.
+The two variables are read when the site is built, so after changing them, run the build again.
+Without them the public pages still work and forms offer email instead, but the portal shows a
+"did not load" message.
 
-`public/_headers` and `public/_redirects` are read by Cloudflare Pages. Old addresses are listed
-in `src/config/redirects.ts` and become permanent redirects when the site is built.
+Cloudflare reads `public/_headers` (caching) and the redirects file that is written at build time
+from `src/config/redirects.ts` (old addresses).
 
 ## Supabase
 

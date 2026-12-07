@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import MainNav from './MainNav';
 import Footer from './Footer';
 import MobileActionBar from './MobileActionBar';
+import PageErrorBoundary from './PageErrorBoundary';
 import { applyPageMeta } from '../lib/meta';
 
 /** Page frame shared by every page: skip link, header, content, footer, phone shortcuts. */
@@ -26,9 +27,11 @@ export default function Layout() {
       <MainNav />
       {/* Re-keyed on each page so the new page fades in. */}
       <main id="main" key={pathname} className={`flex-1 ${arrivedHere ? '' : 'page-enter'}`} tabIndex={-1}>
-        <Suspense fallback={<div className="min-h-[60vh]" role="status" aria-label="Loading page" />}>
-          <Outlet />
-        </Suspense>
+        <PageErrorBoundary>
+          <Suspense fallback={<div className="min-h-[60vh]" role="status" aria-label="Loading page" />}>
+            <Outlet />
+          </Suspense>
+        </PageErrorBoundary>
       </main>
       <Footer />
       <MobileActionBar />

@@ -1,4 +1,0 @@
-# Everything that is not a file is handled by the app itself.
-# Bolt and Netlify-style hosts need this line. Cloudflare Pages has the same
-# behaviour built in, so it skips the line and prints a harmless warning.
-/*    /index.html   200
