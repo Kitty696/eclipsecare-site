@@ -28,13 +28,13 @@ const publicPages: Record<string, PageEntry> = {
   '/': {
     title: 'Eclipsecare | Registered NDIS provider, Sydney',
     description:
-      'Eclipsecare is a registered NDIS provider based in Pyrmont, Sydney. Personal care, help at home, community access, life skills, supported independent living and support coordination.',
+      'Eclipsecare is a registered NDIS provider based in Pyrmont, Sydney. Personal care, help at home, community access, life skills and support coordination.',
     module: 'HomePage',
   },
   '/services': {
     title: 'Our services | Eclipsecare',
     description:
-      'The NDIS supports Eclipsecare is registered to provide: personal care, help at home, community access, transport, supported independent living, life skills and support coordination.',
+      'The NDIS supports Eclipsecare is registered to provide: personal care, help at home, community access, transport, life skills and support coordination.',
     crumb: 'Our services',
     module: 'Services',
   },

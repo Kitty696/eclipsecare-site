@@ -4,6 +4,9 @@
  * This list matches the registration groups on Eclipsecare's entry in the
  * NDIS Commission's provider register (checked December 2026). Do not add a
  * service here unless the registration covers it.
+ *
+ * Supported independent living (SIL) is not on that entry (read 24 December 2026),
+ * so it is not offered here. Since 1 July 2026 it needs its own registration group.
  */
 
 export type NeedKey = 'home' | 'out' | 'living' | 'skills' | 'plan';
@@ -29,7 +32,6 @@ export interface Service {
 export const needs: { key: NeedKey; label: string; prompt: string }[] = [
   { key: 'home', label: 'Help at home', prompt: 'Support with personal care and the jobs that keep a household running.' },
   { key: 'out', label: 'Getting out and about', prompt: 'Support to see people, do the things you enjoy and get where you need to go.' },
-  { key: 'living', label: 'A home with support', prompt: 'Day-to-day support where you live, in your own place or a shared home.' },
   { key: 'skills', label: 'Building my skills', prompt: 'Practice and coaching to do more for yourself, at your own pace.' },
   { key: 'plan', label: 'Making my plan work', prompt: 'Help to understand your plan, line up services and manage big changes.' },
 ];
@@ -123,29 +125,6 @@ export const services: Service[] = [
     ],
     funding: 'Depends on your plan. It is often paid for from transport funding in your Core Supports budget.',
     registrationGroups: ['Assist-Travel/Transport'],
-  },
-  {
-    slug: 'supported-independent-living',
-    title: 'Supported independent living',
-    short: 'Day-to-day support in your own home or a shared home.',
-    need: 'living',
-    icon: 'living',
-    intro:
-      'Help with daily life where you live, so you can be as independent as possible. Often called SIL.',
-    examples: [
-      'Support with daily tasks in your own home or a shared home',
-      'Overnight support',
-      'Building household routines and skills',
-      'Support to get along with housemates',
-      'Short stays away from home (short term accommodation, sometimes called respite)',
-    ],
-    goodToKnow: [
-      'Supported independent living has to be approved in your NDIS plan before it can start.',
-      'If it is not in your plan yet, your planner, local area coordinator or support coordinator can explain how to ask for it.',
-      'We talk with you, and with the people who support you, about how you want your home to run.',
-    ],
-    funding: 'Paid for from home and living funding in your NDIS plan.',
-    registrationGroups: ['Supported Independent Living', 'Daily Tasks/Shared Living'],
   },
   {
     slug: 'life-skills',
