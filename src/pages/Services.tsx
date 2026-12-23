@@ -11,7 +11,7 @@ function Services() {
   return (
     <>
       <PageHeader
-        title="Our services"
+        title="Our NDIS services"
         intro="These are the supports Eclipsecare is registered to provide. Choose one to see what it includes and how it is paid for."
       />
 
@@ -61,7 +61,7 @@ function Services() {
               What we do not provide
             </h2>
             <p className="mt-3 text-gray-800">
-              We do not provide therapy, plan management, specialist support coordination, equipment or home modifications. Your
+              We do not provide supported independent living (SIL), therapy, plan management, specialist support coordination, equipment or home modifications. Your
               support coordinator or local area coordinator can help you find a provider for those.
             </p>
           </section>

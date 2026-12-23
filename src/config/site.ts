@@ -82,7 +82,6 @@ export const helplines = {
  */
 export const optional: {
   testimonials: { quote: string; name: string; role: string }[];
-  vacancies: { suburb: string; description: string; available: string }[];
   googleReviewsUrl: string;
   referrerInfo: { serviceArea: string; ageGroups: string; availability: string; contactName: string };
 } = {
@@ -91,13 +90,6 @@ export const optional: {
    * Example: { quote: 'They listen.', name: 'Sam', role: 'Participant' }
    */
   testimonials: [],
-
-  /**
-   * Homes with a supported independent living vacancy right now.
-   * Example: { suburb: 'Ryde', description: 'Single-storey home, 4 bedrooms', available: '1 room' }
-   * Never include anything that could identify the people who live there.
-   */
-  vacancies: [],
 
   /** Link to the Google Business reviews page, if there is one. */
   googleReviewsUrl: '',

@@ -105,7 +105,15 @@ function GettingStarted() {
             each of your supports is written in your service agreement, so you can see it before you agree to anything.
           </p>
           <p className="mt-4 text-gray-700">
-            You can read more about{' '}
+            See the{' '}
+            <Link to="/guides/ndis-prices-2026-27" className="link">
+              2026-27 price limits
+            </Link>
+            , how to{' '}
+            <Link to="/guides/how-to-change-ndis-providers" className="link">
+              change NDIS providers
+            </Link>
+            , or{' '}
             <Link to="/your-rights" className="link">
               your rights as a participant
             </Link>

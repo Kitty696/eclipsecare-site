@@ -10,7 +10,7 @@ import { StaticRouter } from 'react-router-dom';
 import { Writable } from 'node:stream';
 import App from './App';
 
-export { breadcrumbs, canonicalUrl, getPageMeta, publicPaths } from './config/pages';
+export { accountPages, breadcrumbs, canonicalUrl, getPageMeta, publicPaths, structuredData } from './config/pages';
 export { site } from './config/site';
 export { redirects } from './config/redirects';
 

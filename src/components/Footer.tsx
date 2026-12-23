@@ -9,6 +9,7 @@ const columns = [
     heading: 'Working with us',
     links: [
       { label: 'How it works', to: '/getting-started' },
+      { label: 'NDIS guides', to: '/guides' },
       { label: 'Make a referral', to: '/referrals' },
       { label: 'About Eclipsecare', to: '/about' },
       { label: 'Contact us', to: '/contact' },

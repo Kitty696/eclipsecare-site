@@ -11,6 +11,7 @@ import { needTone } from '../config/tones';
 
 const plainLinks = [
   { label: 'How it works', path: '/getting-started' },
+  { label: 'Guides', path: '/guides' },
   { label: 'Referrals', path: '/referrals' },
   { label: 'About', path: '/about' },
   { label: 'Contact', path: '/contact' },
@@ -138,7 +139,10 @@ function MainNav() {
               <Phone className="h-4 w-4" aria-hidden="true" />
               {site.phone}
             </a>
-            <CalendlyButton className="btn-primary whitespace-nowrap px-5">Book a consultation</CalendlyButton>
+            <CalendlyButton className="btn-primary whitespace-nowrap px-5">
+              {/* The shorter label leaves room for the menu on small laptops and tablets. */}
+              Book<span className="sr-only xl:not-sr-only"> a consultation</span>
+            </CalendlyButton>
           </div>
 
           <button

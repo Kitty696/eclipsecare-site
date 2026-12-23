@@ -5,6 +5,8 @@ import ServiceFinder from '../components/ServiceFinder';
 import Steps, { gettingStartedSteps } from '../components/Steps';
 import Faq, { commonQuestions } from '../components/Faq';
 import ContactBand from '../components/ContactBand';
+import GuideCards from '../components/GuideCards';
+import { guides } from '../data/guides';
 import { optional, site } from '../config/site';
 
 const safeguards = [
@@ -241,6 +243,24 @@ function HomePage() {
           </div>
         </section>
       )}
+
+      {/* Guides */}
+      <section data-tone="blue" className="py-16 lg:py-24" aria-labelledby="guides-heading">
+        <div className="page-container">
+          <h2 id="guides-heading" className="section-heading">
+            NDIS guides in plain language
+          </h2>
+          <p className="section-intro">What is changing, what things cost and how to choose who supports you.</p>
+          <div className="mt-10">
+            <GuideCards items={guides.slice(0, 3)} />
+          </div>
+          <p className="mt-8">
+            <Link to="/guides" className="link">
+              See all the guides
+            </Link>
+          </p>
+        </div>
+      </section>
 
       {/* Questions */}
       <section className="bg-gray-50 py-16 lg:py-24" aria-labelledby="questions-heading">

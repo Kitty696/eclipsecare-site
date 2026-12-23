@@ -6,7 +6,7 @@
  *
  *   teal   – help at home (personal care, household tasks)
  *   coral  – getting out and about (community, transport)
- *   amber  – a home with support (supported independent living)
+ *   amber  – shared living and short stays
  *   green  – building skills
  *   blue   – making a plan work (support coordination), and "Working with us" pages
  *   plum   – "Your rights and safety" pages

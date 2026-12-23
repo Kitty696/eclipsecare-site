@@ -505,9 +505,23 @@ html.fs-1 .header-phone {
   }
 }
 
-/* On small laptops the full menu no longer fits at the largest size, so the
+/* On small laptops the full menu does not fit at the larger sizes, so the
    header switches to the Menu button, the same as it does on a tablet. */
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 1024px) and (max-width: 1199px) {
+  html.fs-1 .desktop-nav {
+    display: none;
+  }
+
+  html.fs-1 .menu-toggle {
+    display: flex;
+  }
+
+  html.fs-1 #mobile-menu {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1479px) {
   html.fs-2 .desktop-nav {
     display: none;
   }
