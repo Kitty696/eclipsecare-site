@@ -6,7 +6,7 @@ import ServiceIcon from '../components/ServiceIcon';
 import EnquiryForm from '../components/EnquiryForm';
 import NotFound from './NotFound';
 import { servicePath, services } from '../data/services';
-import { optional, site } from '../config/site';
+import { site } from '../config/site';
 import { needTone } from '../config/tones';
 
 function ServicePage() {
@@ -51,35 +51,6 @@ function ServicePage() {
               ))}
             </ul>
           </section>
-
-          {service.slug === 'supported-independent-living' && (
-            <section className="mt-14" aria-labelledby="vacancies-heading">
-              <h2 id="vacancies-heading" className="section-heading">
-                Current vacancies
-              </h2>
-              {optional.vacancies.length > 0 ? (
-                <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-                  {optional.vacancies.map((home) => (
-                    <li key={`${home.suburb}-${home.description}`} className="rounded-xl border border-gray-200 p-5">
-                      <h3 className="text-xl font-bold text-gray-900">{home.suburb}</h3>
-                      <p className="mt-1 text-gray-700">{home.description}</p>
-                      <p className="mt-3 inline-block rounded-full bg-success-100 px-3 py-1 text-sm font-semibold text-success-800">
-                        {home.available} available
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="mt-5 max-w-measure text-lg text-gray-800">
-                  Availability changes often, so we do not list it here.{' '}
-                  <a href="#message" className="link">
-                    Ask us what is available now
-                  </a>{' '}
-                  and tell us the area you are looking in.
-                </p>
-              )}
-            </section>
-          )}
 
           <section className="mt-14" aria-labelledby="funding-heading">
             <h2 id="funding-heading" className="section-heading">

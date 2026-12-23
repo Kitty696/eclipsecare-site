@@ -22,6 +22,7 @@ export const redirects: [from: string, to: string][] = [
   ['/compliance/*', '/quality-and-safeguards'],
   ['/terms-of-service', '/terms-of-use'],
   ['/participant-portal', '/portal'],
+  ['/services/supported-independent-living', '/services'],
   ['/articles/*', '/'],
   ['/articles', '/'],
 ];

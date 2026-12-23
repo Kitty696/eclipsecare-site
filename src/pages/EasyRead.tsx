@@ -32,7 +32,6 @@ const easyServices: Record<string, string> = {
   'household-tasks': 'Help with cleaning, washing and cooking.',
   'community-participation': 'Help to see friends and do things you like.',
   transport: 'Help to get to places.',
-  'supported-independent-living': 'Help where you live. This can be your own home or a shared home.',
   'life-skills': 'Help to learn new things, like cooking and using money.',
   'support-coordination': 'Help to understand your NDIS plan and find services.',
 };
