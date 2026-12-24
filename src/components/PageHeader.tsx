@@ -24,8 +24,8 @@ export default function PageHeader({ title, intro, trail = [], children }: PageH
       {/* The eclipse from the logo, in the page's colour: a disc passing in front of a warm sun. */}
       <div className="decor pointer-events-none absolute -right-10 -top-24 hidden h-80 w-80 sm:block" aria-hidden="true">
         <div className="absolute right-24 top-16 h-56 w-56 rounded-full bg-accent-300" />
-        <div className="absolute right-0 top-0 h-72 w-72 rounded-full bg-tone-200" />
-        <div className="absolute -right-10 -top-6 h-72 w-72 rounded-full bg-tone-50" />
+        <div className="absolute right-0 top-0 h-72 w-72 rounded-full bg-tone-200 eclipse-pass" />
+        <div className="absolute -right-10 -top-6 h-72 w-72 rounded-full bg-tone-50 eclipse-pass" />
       </div>
       <div className="page-container relative py-12 lg:py-16">
         <nav aria-label="Breadcrumb" className="mb-5">

@@ -47,6 +47,16 @@ function GuidePage() {
         </nav>
 
         <article className="prose-page">
+          <section className="panel mb-12" aria-labelledby="short-heading">
+            <h2 id="short-heading" className="!mt-0">
+              In short
+            </h2>
+            <ul>
+              {content.short.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </section>
           {content.sections.map((section, position) => (
             <section key={section.id} id={section.id} tabIndex={-1}>
               <h2 className={position === 0 ? '!mt-0' : ''}>{section.heading}</h2>

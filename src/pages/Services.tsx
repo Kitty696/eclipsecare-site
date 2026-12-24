@@ -21,7 +21,7 @@ function Services() {
             <li key={service.slug} data-tone={needTone[service.need]}>
               <Link
                 to={servicePath(service.slug)}
-                className="group flex h-full flex-col rounded-xl border border-t-4 border-gray-200 border-t-tone-500 bg-white p-6 transition-colors duration-150 hover:border-tone-600 hover:bg-tone-50"
+                className="lift group flex h-full flex-col rounded-xl border border-t-4 border-gray-200 border-t-tone-500 bg-white p-6 transition-colors duration-150 hover:border-tone-600 hover:bg-tone-50"
               >
                 <span className="icon-chip h-14 w-14">
                   <ServiceIcon icon={service.icon} className="h-7 w-7" />
@@ -38,7 +38,7 @@ function Services() {
           <li>
             <Link
               to="/contact#message"
-              className="group flex h-full flex-col rounded-xl bg-primary-900 p-6 transition-colors duration-150 hover:bg-primary-800"
+              className="lift group flex h-full flex-col rounded-xl bg-primary-900 p-6 transition-colors duration-150 hover:bg-primary-800"
             >
               <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-accent-400">
                 <MessageSquareText className="h-7 w-7" aria-hidden="true" />

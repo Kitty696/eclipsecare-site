@@ -168,7 +168,9 @@ enquiry is never silently lost.
 - Red is reserved for emergencies and errors. Amber is for the main call to action on dark
   backgrounds and for keyboard focus.
 - Every inner page starts with `<PageHeader title="…" intro="…" />`.
-- Motion is limited to a short fade when a page or panel changes. No looping animations.
+- Motion is small and plays once: a short fade when a page or panel changes, sections that rise 12px as you
+  scroll to them (`Reveal.tsx`), the eclipse settling behind titles, and a slight lift on cards. No loops.
+  All of it stops for `prefers-reduced-motion` and for "Less movement" in the accessibility menu (`html.nm`).
 - Copy uses Australian spelling and plain language. Buttons and form fields are at least 48px tall.
 - The typeface is Lexend, which was designed to make reading easier. It is self-hosted.
 

@@ -10,7 +10,7 @@ export default function GuideCards({ items, level: Heading = 'h3' }: { items: Gu
         <li key={guide.slug}>
           <Link
             to={guidePath(guide.slug)}
-            className="group flex h-full flex-col rounded-xl border border-gray-200 bg-white p-6 transition-colors duration-150 hover:border-tone-600 hover:bg-tone-50"
+            className="lift group flex h-full flex-col rounded-xl border border-gray-200 bg-white p-6 transition-colors duration-150 hover:border-tone-600 hover:bg-tone-50"
           >
             <Heading className="text-xl font-bold text-gray-900">{guide.title}</Heading>
             <p className="mt-2 flex-1 text-gray-700">{guide.intro}</p>

@@ -9,9 +9,10 @@ interface Settings {
   contrast: boolean;
   links: boolean;
   spacing: boolean;
+  still: boolean;
 }
 
-const defaults: Settings = { size: 0, contrast: false, links: false, spacing: false };
+const defaults: Settings = { size: 0, contrast: false, links: false, spacing: false, still: false };
 
 function load(): Settings {
   try {
@@ -29,6 +30,7 @@ function apply(settings: Settings) {
   root.toggle('hc', settings.contrast);
   root.toggle('ul', settings.links);
   root.toggle('sp', settings.spacing);
+  root.toggle('nm', settings.still);
 }
 
 const sizes: { value: Settings['size']; label: string; className: string }[] = [
@@ -39,7 +41,7 @@ const sizes: { value: Settings['size']; label: string; className: string }[] = [
 
 /**
  * Reading and display options, offered from the top of every page:
- * text size, contrast, link underlines, spacing, read aloud and print.
+ * text size, contrast, link underlines, spacing, less movement, read aloud and print.
  * Choices are remembered on the visitor's device.
  */
 export default function AccessibilityMenu() {
@@ -127,7 +129,7 @@ export default function AccessibilityMenu() {
     triggerRef.current?.focus();
   };
 
-  const toggle = (key: 'contrast' | 'links' | 'spacing') => setSettings((s) => ({ ...s, [key]: !s[key] }));
+  const toggle = (key: 'contrast' | 'links' | 'spacing' | 'still') => setSettings((s) => ({ ...s, [key]: !s[key] }));
   const changed = JSON.stringify(settings) !== JSON.stringify(defaults);
 
   return (
@@ -190,6 +192,7 @@ export default function AccessibilityMenu() {
                 ['contrast', 'Higher contrast'],
                 ['links', 'Underline all links'],
                 ['spacing', 'More space between lines'],
+                ['still', 'Less movement'],
               ] as const
             ).map(([key, label]) => (
               <li key={key}>

@@ -141,7 +141,9 @@ function MainNav() {
             </a>
             <CalendlyButton className="btn-primary whitespace-nowrap px-5">
               {/* The shorter label leaves room for the menu on small laptops and tablets. */}
-              Book<span className="sr-only xl:not-sr-only"> a consultation</span>
+              <span>
+                Book<span className="sr-only xl:not-sr-only"> a consultation</span>
+              </span>
             </CalendlyButton>
           </div>
 

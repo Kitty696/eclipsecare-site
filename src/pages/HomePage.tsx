@@ -62,8 +62,8 @@ function HomePage() {
 
           {/* The eclipse: a photograph partly ringed by a crescent, echoing the logo. */}
           <div className="relative mx-auto aspect-square w-full max-w-[19rem] sm:max-w-[26rem] lg:max-w-none" aria-hidden="true">
-            <div className="absolute inset-[6%] -translate-x-[7%] -translate-y-[5%] rounded-full bg-primary-200" />
-            <div className="absolute inset-[2%] translate-x-[4%] translate-y-[3%] rounded-full border-2 border-accent-400" />
+            <div className="absolute inset-[6%] -translate-x-[7%] -translate-y-[5%] rounded-full bg-primary-200 eclipse-disc" />
+            <div className="absolute inset-[2%] translate-x-[4%] translate-y-[3%] rounded-full border-2 border-accent-400 eclipse-ring" />
             <picture>
               <source srcSet="/images/home-support.avif" type="image/avif" />
               <source srcSet="/images/home-support.webp" type="image/webp" />

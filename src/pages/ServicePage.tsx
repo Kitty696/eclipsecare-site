@@ -146,7 +146,7 @@ function ServicePage() {
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((item) => (
               <li key={item.slug} data-tone={needTone[item.need]}>
-                <Link to={servicePath(item.slug)} className="flex min-h-[4rem] items-center gap-3 rounded-lg border border-gray-200 p-4 font-semibold text-gray-900 transition-colors duration-150 hover:border-tone-600 hover:bg-tone-50">
+                <Link to={servicePath(item.slug)} className="lift flex min-h-[4rem] items-center gap-3 rounded-lg border border-gray-200 p-4 font-semibold text-gray-900 transition-colors duration-150 hover:border-tone-600 hover:bg-tone-50">
                   <span className="icon-chip h-10 w-10">
                     <ServiceIcon icon={item.icon} className="h-5 w-5" />
                   </span>

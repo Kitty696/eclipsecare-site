@@ -71,7 +71,7 @@ export default function ServiceFinder() {
         <ul className={`mt-6 grid gap-4 ${matches.length > 1 ? 'md:grid-cols-2' : ''}`}>
           {matches.map((service) => (
             <li key={service.slug}>
-              <Link to={servicePath(service.slug)} className="group flex h-full gap-4 rounded-lg border border-gray-200 p-4 transition-colors duration-150 hover:border-tone-600 hover:bg-tone-50 sm:p-5">
+              <Link to={servicePath(service.slug)} className="lift group flex h-full gap-4 rounded-lg border border-gray-200 p-4 transition-colors duration-150 hover:border-tone-600 hover:bg-tone-50 sm:p-5">
                 <span className="icon-chip h-12 w-12">
                   <ServiceIcon icon={service.icon} />
                 </span>

@@ -16,6 +16,8 @@ export interface GuideSection {
 
 export interface GuideContent {
   sections: GuideSection[];
+  /** The answer in two or three plain sentences, shown first. Must match the sections below. */
+  short: string[];
   sources: { label: string; url: string }[];
 }
 
@@ -67,6 +69,11 @@ function Table({ caption, head, rows }: { caption: string; head: string[]; rows:
 
 export const guideContent: Record<string, GuideContent> = {
   'ndis-changes-2026-2027': {
+    short: [
+      'Budgets for community participation and daily living skills are being reduced, as plans are reassessed or renewed.',
+      'Help at home, such as personal care and cleaning, is not part of that change.',
+      'You can keep using your current plan until it is replaced.',
+    ],
     sections: [
       {
         id: 'dates',
@@ -167,6 +174,11 @@ export const guideContent: Record<string, GuideContent> = {
   },
 
   'choosing-an-ndis-provider': {
+    short: [
+      "Check the provider register for the support you want, not only the provider's name.",
+      'Ask who will support you, what it costs and how to cancel, and get the prices in writing.',
+      'Do not sign on the spot. A good provider will give you time.',
+    ],
     sections: [
       {
         id: 'register',
@@ -258,6 +270,11 @@ export const guideContent: Record<string, GuideContent> = {
   },
 
   'how-to-change-ndis-providers': {
+    short: [
+      'You can change providers for any reason.',
+      'Check the notice period in your service agreement first.',
+      'Line up the new provider before you end the old support, so there is no gap.',
+    ],
     sections: [
       {
         id: 'can-i',
@@ -335,6 +352,11 @@ export const guideContent: Record<string, GuideContent> = {
   },
 
   'ndis-prices-2026-27': {
+    short: [
+      'The national limit for standard weekday daytime support is $73.58 an hour.',
+      'Evenings, weekends and public holidays have higher limits.',
+      'A limit is the most you can be charged, not a set fee.',
+    ],
     sections: [
       {
         id: 'support-workers',
@@ -366,7 +388,7 @@ export const guideContent: Record<string, GuideContent> = {
         heading: 'Other common supports',
         body: (
           <Table
-            caption="National price limits per hour, 2026-27"
+            caption="National price limits per hour for other supports, 2026-27"
             head={['Support', 'Limit']}
             rows={[
               ['Skill development and training, including public transport training', '$73.58'],
@@ -425,6 +447,11 @@ export const guideContent: Record<string, GuideContent> = {
   },
 
   'ndis-plan-management-options': {
+    short: [
+      'Self-managed: the most control, and you do the paperwork.',
+      'Plan-managed: someone else pays the bills, and you keep a wide choice of providers.',
+      'NDIA-managed: the least paperwork, but registered providers only.',
+    ],
     sections: [
       {
         id: 'compare',
@@ -433,7 +460,7 @@ export const guideContent: Record<string, GuideContent> = {
           <>
             <Table
               caption="Ways to manage NDIS funding"
-              head={['', 'Self-managed', 'Plan-managed', 'NDIA-managed']}
+              head={['What to compare', 'Self-managed', 'Plan-managed', 'NDIA-managed']}
               rows={[
                 ['Who pays providers', 'You do, then claim the money from your plan', 'Your plan manager', 'The NDIA'],
                 ['Who keeps the records', 'You', 'Your plan manager', 'The NDIA'],
@@ -498,6 +525,11 @@ export const guideContent: Record<string, GuideContent> = {
   },
 
   'ndis-service-agreements': {
+    short: [
+      'A service agreement says what support you get, what it costs and how to end it.',
+      'Read the parts about cancellations and notice twice.',
+      'You can take it home and ask for changes before you sign.',
+    ],
     sections: [
       {
         id: 'what',
@@ -568,13 +600,18 @@ export const guideContent: Record<string, GuideContent> = {
   },
 
   'support-coordinator-lac-plan-manager': {
+    short: [
+      'A support coordinator helps you find and organise supports.',
+      'A local area coordinator links you with the NDIS and your community.',
+      'A plan manager pays your providers and tracks your budgets.',
+    ],
     sections: [
       {
         id: 'short',
-        heading: 'The short answer',
+        heading: 'Who does what',
         body: (
           <Table
-            caption="Who does what"
+            caption="Three NDIS roles compared"
             head={['Role', 'What they do', 'How they are paid for']}
             rows={[
               ['Support coordinator', 'Helps you understand your plan, find providers and fix problems with your supports', 'From your plan, if it is funded there'],
