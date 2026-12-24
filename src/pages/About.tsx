@@ -19,7 +19,7 @@ function About() {
     <>
       <PageHeader
         title="About Eclipsecare"
-        intro="Eclipsecare is a registered NDIS provider based in Pyrmont, Sydney. We support people with disability to live the way they choose, at home and in the community."
+        intro="Eclipsecare is a registered NDIS provider based in Pyrmont, Sydney. We support people with disability in Sydney, Melbourne and Queensland to live the way they choose, at home and in the community."
       />
 
       <div className="page-container py-14 lg:py-20">

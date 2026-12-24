@@ -31,9 +31,9 @@ function HomePage() {
       <section className="overflow-hidden bg-primary-900 text-white">
         <div className="page-container grid items-center gap-10 py-10 sm:gap-12 sm:py-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:py-24">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 font-semibold text-primary-100">
-              <ShieldCheck className="h-5 w-5 text-accent-400" aria-hidden="true" />
-              Registered NDIS provider in Pyrmont, Sydney
+            <p className="inline-flex items-center gap-2.5 rounded-2xl bg-white/10 px-4 py-1.5 leading-snug sm:rounded-full font-semibold text-primary-100">
+              <ShieldCheck className="h-5 w-5 flex-shrink-0 text-accent-400" aria-hidden="true" />
+              Registered NDIS provider for {site.serviceArea}
             </p>
             <h1 className="mt-5 text-[2.4rem] font-bold leading-[1.08] sm:mt-6 sm:text-6xl lg:text-[4.1rem]">
               Disability support that fits around your life

@@ -92,7 +92,7 @@ function ServicePage() {
               <ServiceIcon icon={service.icon} className="h-7 w-7" />
             </span>
             <h2 className="mt-5 text-2xl font-bold">Talk to us about this support</h2>
-            <p className="mt-2 text-primary-100">A first conversation is free, with no obligation.</p>
+            <p className="mt-2 text-primary-100">A first conversation is free, with no obligation. We work in {site.serviceArea}.</p>
             <div className="mt-6 flex flex-col gap-3">
               <CalendlyButton className="btn-accent">
                 <CalendarDays className="h-5 w-5" aria-hidden="true" />

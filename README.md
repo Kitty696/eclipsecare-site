@@ -102,7 +102,7 @@ Only publish what is true today and could be shown to an auditor. In particular:
 | Colours, typeface, corner radius, shadows | `tailwind.config.js` |
 | Buttons, links, form fields and other shared styles | `src/index.css` |
 
-If the address, phone number or registration details change, also update the structured data
+If the address, phone number, service area or registration details change, also update the structured data
 block in `index.html`.
 
 **Adding a guide:** add it to `src/data/guides.ts`, write its text in `src/data/guideContent.tsx` with

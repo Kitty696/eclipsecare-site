@@ -7,6 +7,7 @@ import {
   HeartHandshake,
   Lock,
   Mail,
+  MapPin,
   MessageCircle,
   MessagesSquare,
   Phone,
@@ -85,6 +86,11 @@ function EasyRead() {
             <Row icon={BadgeCheck}>
               <p>We are a registered NDIS provider.</p>
               <p>This means we must follow the rules of the NDIS Commission.</p>
+            </Row>
+            <Row icon={MapPin}>
+              <p>We work in {site.serviceArea}.</p>
+              <p>We support people of all ages, up to 65.</p>
+              <p>You can ask to start with us now.</p>
             </Row>
           </Section>
 

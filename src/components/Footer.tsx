@@ -46,7 +46,7 @@ function Footer() {
               <span className="text-xl font-bold tracking-tight text-white">Eclipsecare</span>
             </Link>
             <p className="mt-5 max-w-sm">
-              Registered NDIS provider supporting people with disability at home and in the community.
+              Registered NDIS provider supporting people with disability in {site.serviceArea}.
             </p>
             <address className="mt-6 space-y-1.5 not-italic">
               <p>

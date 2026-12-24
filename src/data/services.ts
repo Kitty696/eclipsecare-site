@@ -73,7 +73,7 @@ export const services: Service[] = [
     ],
     funding: 'Usually paid for from the Core Supports budget in your NDIS plan (Assistance with Daily Life).',
     registrationGroups: ['Assistance with daily personal activities'],
-    seoTitle: 'NDIS personal care in Sydney | Eclipsecare',
+    seoTitle: 'NDIS personal care: Sydney, Melbourne, QLD | Eclipsecare',
     seoDescription:
       'NDIS personal care from a registered provider: help with showering, dressing, meals, medication reminders and overnight support, done your way.',
     imageAlt: 'A step-free shower with grab rails and a shower chair, with folded towels on a stool.',
@@ -120,7 +120,7 @@ export const services: Service[] = [
     ],
     funding: 'Usually paid for from the Core Supports budget in your NDIS plan (Assistance with Daily Life).',
     registrationGroups: ['Household Tasks'],
-    seoTitle: 'NDIS cleaning and household help, Sydney | Eclipsecare',
+    seoTitle: 'NDIS household help: Sydney, Melbourne, QLD | Eclipsecare',
     seoDescription:
       'Help with cleaning, laundry, meals and basic garden upkeep from a registered NDIS provider. What is included, how it is paid for and what it can cost.',
     imageAlt: 'A basket of folded linen on a laundry bench, with washing on the line outside.',
@@ -169,7 +169,7 @@ export const services: Service[] = [
     funding:
       'Usually paid for from the Core Supports budget in your NDIS plan (Assistance with Social, Economic and Community Participation).',
     registrationGroups: ['Participation in Community, Social and Civic Activities', 'Group and Centre Based Activities', 'Innovative Community Participation'],
-    seoTitle: 'NDIS community participation, Sydney | Eclipsecare',
+    seoTitle: 'NDIS community participation: Sydney, Melbourne and QLD',
     seoDescription:
       'Support to see friends, join groups and follow your interests, one to one or in a group. How community participation funding works after October 2026.',
     imageAlt: 'A community garden with raised beds along a wide, step-free path.',
@@ -215,7 +215,7 @@ export const services: Service[] = [
     ],
     funding: 'Depends on your plan. It is often paid for from transport funding in your Core Supports budget.',
     registrationGroups: ['Assistance with travel/transport arrangements'],
-    seoTitle: 'NDIS transport support in Sydney | Eclipsecare',
+    seoTitle: 'NDIS transport: Sydney, Melbourne, QLD | Eclipsecare',
     seoDescription:
       'Support to get to appointments, work, study and activities when you cannot use public transport without help. How NDIS transport funding works.',
     imageAlt: 'A bus shelter with a bench beside a step-free footpath.',
@@ -309,7 +309,7 @@ export const services: Service[] = [
     ],
     funding: 'Usually paid for from the Capacity Building budget in your NDIS plan.',
     registrationGroups: ['Development of daily living and life skills'],
-    seoTitle: 'NDIS daily living skills support, Sydney | Eclipsecare',
+    seoTitle: 'NDIS life skills: Sydney, Melbourne, QLD | Eclipsecare',
     seoDescription:
       'Practise cooking, budgeting, public transport and other everyday skills with support from a registered NDIS provider, at your pace and in real settings.',
     imageAlt: 'A kitchen bench set up for cooking, with chopped vegetables and easy-grip utensils.',
@@ -358,7 +358,7 @@ export const services: Service[] = [
     ],
     funding: 'Usually paid for from the Capacity Building budget in your NDIS plan (Support Coordination).',
     registrationGroups: ['Assistance in coordinating or managing life stages, transitions and supports'],
-    seoTitle: 'NDIS support coordination, Sydney | Eclipsecare',
+    seoTitle: 'NDIS support coordination: Sydney, Melbourne and QLD',
     seoDescription:
       'Help to understand your NDIS plan, find providers and set up supports. Support connection and coordination of supports from a registered provider.',
     imageAlt: 'A kitchen table with an open notebook, a folder and two cups of tea.',

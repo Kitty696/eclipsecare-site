@@ -29,15 +29,15 @@ type PageEntry = Omit<PageMeta, 'index'>;
 
 const publicPages: Record<string, PageEntry> = {
   '/': {
-    title: 'Registered NDIS provider in Sydney | Eclipsecare',
+    title: 'NDIS provider Sydney, Melbourne and QLD | Eclipsecare',
     description:
-      'Registered NDIS provider based in Pyrmont, Sydney. Personal care, help at home, community access, life skills and support coordination. Free first chat.',
+      'Registered NDIS provider for Sydney, Melbourne and Queensland. Personal care, help at home, community access and support coordination. Free first chat.',
     module: 'HomePage',
   },
   '/services': {
-    title: 'NDIS services and supports, Sydney | Eclipsecare',
+    title: 'NDIS services and supports we provide | Eclipsecare',
     description:
-      'NDIS supports from a registered Sydney provider: personal care, help at home, community access, transport, shared living, life skills and coordination.',
+      'NDIS supports in Sydney, Melbourne and Queensland: personal care, help at home, community access, transport, shared living, life skills and coordination.',
     crumb: 'Our services',
     module: 'Services',
   },
@@ -58,9 +58,9 @@ const publicPages: Record<string, PageEntry> = {
     tone: 'blue',
   },
   '/referrals': {
-    title: 'NDIS referrals to a Sydney provider | Eclipsecare',
+    title: 'NDIS referrals, taking new participants | Eclipsecare',
     description:
-      'Refer an NDIS participant to Eclipsecare. For support coordinators, local area coordinators, plan managers, families and carers.',
+      'Refer an NDIS participant in Sydney, Melbourne or Queensland. Taking new participants of all ages up to 65. For coordinators, families and carers.',
     crumb: 'Make a referral',
     module: 'Referrals',
     tone: 'blue',
@@ -68,7 +68,7 @@ const publicPages: Record<string, PageEntry> = {
   '/about': {
     title: 'About Eclipsecare | Registered NDIS provider',
     description:
-      'Eclipsecare is a registered NDIS provider based in Pyrmont, Sydney, supporting people with disability at home and in the community.',
+      'Eclipsecare is a registered NDIS provider based in Sydney, supporting people with disability in Sydney, Melbourne and Queensland.',
     crumb: 'About',
     module: 'About',
     tone: 'blue',
