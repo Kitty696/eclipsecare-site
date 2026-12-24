@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Eclipsecare | Registered NDIS provider, Sydney</title>
+    <title>NDIS provider Sydney, Melbourne and QLD | Eclipsecare</title>
     <meta
       name="description"
-      content="Eclipsecare is a registered NDIS provider based in Pyrmont, Sydney. Personal care, help at home, community access, life skills and support coordination."
+      content="Registered NDIS provider for Sydney, Melbourne and Queensland. Personal care, help at home, community access and support coordination. Free first chat."
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#1c2a40" />
@@ -22,6 +22,7 @@
         if (a.contrast) c.add('hc');
         if (a.links) c.add('ul');
         if (a.spacing) c.add('sp');
+        if (a.still) c.add('nm');
       } catch (e) {}
     </script>
 
@@ -33,10 +34,10 @@
     <meta property="og:site_name" content="Eclipsecare" />
     <meta property="og:locale" content="en_AU" />
     <meta property="og:url" content="https://eclipsecare.com.au/" />
-    <meta property="og:title" content="Eclipsecare | Registered NDIS provider, Sydney" />
+    <meta property="og:title" content="NDIS provider Sydney, Melbourne and QLD | Eclipsecare" />
     <meta
       property="og:description"
-      content="Disability support that fits around your life: help at home, community access and everyday skills."
+      content="Disability support that fits around your life: help at home, community access, everyday skills and support coordination."
     />
     <meta property="og:image" content="https://eclipsecare.com.au/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -59,6 +60,7 @@
       {
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
+        "@id": "https://eclipsecare.com.au/#business",
         "name": "Eclipsecare",
         "legalName": "Eclipsecare Pty Ltd",
         "description": "Registered NDIS provider supporting people with disability at home and in the community.",
@@ -75,6 +77,11 @@
           "postalCode": "2009",
           "addressCountry": "AU"
         },
+        "areaServed": [
+          { "@type": "City", "name": "Sydney" },
+          { "@type": "City", "name": "Melbourne" },
+          { "@type": "State", "name": "Queensland" }
+        ],
         "openingHoursSpecification": {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
@@ -85,6 +92,19 @@
           { "@type": "PropertyValue", "name": "ABN", "value": "45655315030" },
           { "@type": "PropertyValue", "name": "NDIS provider registration", "value": "4050163667" }
         ]
+      }
+    </script>
+
+    <!-- The name to show for this site in search results. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://eclipsecare.com.au/#website",
+        "name": "Eclipsecare",
+        "url": "https://eclipsecare.com.au/",
+        "inLanguage": "en-AU",
+        "publisher": { "@id": "https://eclipsecare.com.au/#business" }
       }
     </script>
 

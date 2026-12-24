@@ -29,6 +29,10 @@ export const site = {
     note: 'Visits by appointment',
   },
 
+  /** Confirmed by Eclipsecare, 24 December 2026. The registration covers all of Australia. */
+  serviceArea: 'Sydney, Melbourne and Queensland',
+  ages: 'All ages, up to 65',
+
   hours: [
     { days: 'Monday to Friday', time: '8:30 am to 5:00 pm' },
     { days: 'Saturday', time: 'By appointment' },
@@ -82,7 +86,6 @@ export const helplines = {
  */
 export const optional: {
   testimonials: { quote: string; name: string; role: string }[];
-  vacancies: { suburb: string; description: string; available: string }[];
   googleReviewsUrl: string;
   referrerInfo: { serviceArea: string; ageGroups: string; availability: string; contactName: string };
 } = {
@@ -92,13 +95,6 @@ export const optional: {
    */
   testimonials: [],
 
-  /**
-   * Homes with a supported independent living vacancy right now.
-   * Example: { suburb: 'Ryde', description: 'Single-storey home, 4 bedrooms', available: '1 room' }
-   * Never include anything that could identify the people who live there.
-   */
-  vacancies: [],
-
   /** Link to the Google Business reviews page, if there is one. */
   googleReviewsUrl: '',
 
@@ -107,9 +103,9 @@ export const optional: {
    * Leave a line empty to hide it.
    */
   referrerInfo: {
-    serviceArea: '', // e.g. 'Inner Sydney, the Inner West and the Eastern Suburbs'
-    ageGroups: '', // e.g. 'Adults aged 18 to 64'
-    availability: '', // e.g. 'Taking new referrals for weekday support'
+    serviceArea: site.serviceArea,
+    ageGroups: site.ages,
+    availability: 'Taking new participants', // Empty this the day it stops being true.
     contactName: '', // e.g. 'Ask for Evan'
   },
 };

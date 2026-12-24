@@ -1,3 +1,5 @@
+import { site } from '../config/site';
+
 export interface FaqItem {
   question: string;
   answer: string;
@@ -20,6 +22,10 @@ export default function Faq({ items }: { items: FaqItem[] }) {
 }
 
 export const commonQuestions: FaqItem[] = [
+  {
+    question: 'Where do you work, and who can you support?',
+    answer: `We support people in ${site.serviceArea}, of all ages up to 65. We are taking new participants. Tell us your suburb and what you need, and we will tell you plainly whether we have the right support worker for you.`,
+  },
   {
     question: 'Do I need an NDIS plan before I contact you?',
     answer:

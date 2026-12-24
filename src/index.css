@@ -412,6 +412,100 @@ details.accordion > div {
   animation: page-enter 200ms ease-out both;
 }
 
+/* Cards lift a little under the pointer, and buttons give when pressed. */
+.lift {
+  transition: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out, translate 200ms ease-out,
+    box-shadow 200ms ease-out;
+}
+
+@media (hover: hover) {
+  .lift:hover {
+    translate: 0 -3px;
+    box-shadow: 0 10px 24px -12px rgb(28 42 64 / 0.35);
+  }
+}
+
+:is(.btn-primary, .btn-secondary, .btn-accent, .btn-on-dark, .btn-outline, .btn-quiet) {
+  transition: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out, scale 120ms ease-out;
+}
+
+:is(.btn-primary, .btn-secondary, .btn-accent, .btn-on-dark, .btn-outline, .btn-quiet):active {
+  scale: 0.98;
+}
+
+/* Sections rise into view once (see Reveal.tsx). */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@media screen {
+  [data-reveal='wait'] {
+    opacity: 0;
+  }
+
+  [data-reveal='in'] {
+    animation: reveal 300ms ease-out var(--reveal-delay, 0ms) both;
+  }
+
+  /* Never keep something a keyboard user has moved to out of sight. */
+  [data-reveal]:focus-within {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* The eclipse behind the main picture and page titles settles into place once. */
+@keyframes eclipse-settle {
+  from {
+    translate: var(--from);
+  }
+}
+
+.eclipse-disc,
+.eclipse-ring,
+.eclipse-pass {
+  animation: eclipse-settle 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.eclipse-disc {
+  --from: 7% 5%;
+}
+
+.eclipse-ring {
+  --from: -4% -3%;
+}
+
+.eclipse-pass {
+  --from: -3.5rem 2rem;
+}
+
+/* "Less movement" in the accessibility menu, and the same request from a device. */
+html.nm *,
+html.nm *::before,
+html.nm *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html.nm {
+  scroll-behavior: auto;
+}
+
+html.nm [data-reveal] {
+  opacity: 1;
+}
+
+html.nm .lift:hover,
+html.nm [class*='btn-']:active {
+  translate: none;
+  scale: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -420,6 +514,16 @@ details.accordion > div {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+  }
+
+  .lift:hover,
+  [class*='btn-']:active {
+    translate: none;
+    scale: none;
   }
 }
 
@@ -505,9 +609,23 @@ html.fs-1 .header-phone {
   }
 }
 
-/* On small laptops the full menu no longer fits at the largest size, so the
+/* On small laptops the full menu does not fit at the larger sizes, so the
    header switches to the Menu button, the same as it does on a tablet. */
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 1024px) and (max-width: 1199px) {
+  html.fs-1 .desktop-nav {
+    display: none;
+  }
+
+  html.fs-1 .menu-toggle {
+    display: flex;
+  }
+
+  html.fs-1 #mobile-menu {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1479px) {
   html.fs-2 .desktop-nav {
     display: none;
   }

@@ -67,6 +67,10 @@ Only publish what is true today and could be shown to an auditor. In particular:
 
 - **Services** must match the registration groups on Eclipsecare's entry in the NDIS provider
   register. They live in `src/data/services.ts`. Do not add a service the registration does not cover.
+- **Supported independent living (SIL)** is not on the register entry (read 24 December 2026), so the
+  site does not offer it. Add it back only once the register lists it.
+- **Pictures** named `service-…` and `guides` are AI-generated scenes without people, and are labelled
+  as illustrative. Do not present them as real homes, vehicles, staff or participants.
 - **No statistics, certifications, awards or named staff** unless there is evidence on file.
 - **Help-line numbers** live in `src/config/site.ts` and were checked against each body's own
   website. Re-check them when editing.
@@ -77,9 +81,10 @@ Only publish what is true today and could be shown to an auditor. In particular:
 | --- | --- |
 | Phone, email, address, ABN, registration number, booking link | `src/config/site.ts` |
 | Help lines (NDIS Commission, advocacy, emergency) | `helplines` in `src/config/site.ts` |
-| Services: names, descriptions, what is included, funding notes | `src/data/services.ts` |
+| Services: names, descriptions, what is included, funding notes, questions | `src/data/services.ts` |
+| Guides: titles and dates; the text itself | `src/data/guides.ts`; `src/data/guideContent.tsx` |
 | Getting-started steps and common questions | `src/components/Steps.tsx`, `src/components/Faq.tsx` |
-| Testimonials, SIL vacancies, referrer facts, Google reviews link | `optional` in `src/config/site.ts` (hidden until filled in) |
+| Testimonials, referrer facts, Google reviews link | `optional` in `src/config/site.ts` (hidden until filled in) |
 | Accessibility menu (text size, contrast, listen, print) | `src/components/AccessibilityMenu.tsx` |
 | Easy Read page | `src/pages/EasyRead.tsx` |
 | Message and referral form, feedback form | `src/components/EnquiryForm.tsx`, `src/components/FeedbackForm.tsx` |
@@ -97,8 +102,12 @@ Only publish what is true today and could be shown to an auditor. In particular:
 | Colours, typeface, corner radius, shadows | `tailwind.config.js` |
 | Buttons, links, form fields and other shared styles | `src/index.css` |
 
-If the address, phone number or registration details change, also update the structured data
+If the address, phone number, service area or registration details change, also update the structured data
 block in `index.html`.
+
+**Adding a guide:** add it to `src/data/guides.ts`, write its text in `src/data/guideContent.tsx` with
+the sources it relies on, and set `updated`. NDIS rules and prices change, so re-check the guides
+against their sources at least every July and whenever a date in them passes.
 
 **Adding a page:** add its address in `src/App.tsx` and its title and description in
 `src/config/pages.ts`. The sitemap is rebuilt from that list every time the site is built.
@@ -108,8 +117,12 @@ block in `index.html`.
 - **Pages are pre-built.** At the end of every build, `prerender.plugin.ts` writes each public
   page out as ready-made HTML (`dist/services.html` and so on), with its own title, description
   and breadcrumb data. Visitors see the page as soon as it downloads, and search engines read it
-  without running scripts. If that step ever fails the build still succeeds and the site works
-  the earlier way, drawing pages in the browser.
+  without running scripts. If that step ever fails the build stops, and the version already
+  live stays up.
+- **Wrong addresses get a real "page not found".** The host sends `404.html` with a 404 status for
+  any address without a file. The sign-in, portal and admin addresses each get a small file of
+  their own at build time, from `accountPages` in `src/config/pages.ts`. **A new signed-in page
+  must be added to that list, or its address will show "page not found".**
 - **Sign-in and database code stays out of the public pages.** It is only downloaded on the
   portal, admin and sign-in pages, or at the moment a form is sent. Visit counting is only
   downloaded for visitors who allowed it in the cookie notice.
@@ -142,7 +155,7 @@ enquiry is never silently lost.
   | --- | --- |
   | teal | Support at home: personal care, household tasks. Documents in the portal |
   | coral | Getting out: community participation, transport. Requests in the portal |
-  | amber | Supported independent living |
+  | amber | Shared living and short stays |
   | green | Life skills |
   | blue | Support coordination, and the "working with us" pages. My details in the portal |
   | plum | Your rights and safety pages. Agreements in the portal |
@@ -155,7 +168,9 @@ enquiry is never silently lost.
 - Red is reserved for emergencies and errors. Amber is for the main call to action on dark
   backgrounds and for keyboard focus.
 - Every inner page starts with `<PageHeader title="…" intro="…" />`.
-- Motion is limited to a short fade when a page or panel changes. No looping animations.
+- Motion is small and plays once: a short fade when a page or panel changes, sections that rise 12px as you
+  scroll to them (`Reveal.tsx`), the eclipse settling behind titles, and a slight lift on cards. No loops.
+  All of it stops for `prefers-reduced-motion` and for "Less movement" in the accessibility menu (`html.nm`).
 - Copy uses Australian spelling and plain language. Buttons and form fields are at least 48px tall.
 - The typeface is Lexend, which was designed to make reading easier. It is self-hosted.
 

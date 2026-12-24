@@ -7,7 +7,9 @@
   "build": { "command": "npm run build" },
   "assets": {
     "directory": "./dist",
-    // Addresses that are not files (the portal, sign-in) are handled by the app itself.
-    "not_found_handling": "single-page-application"
+    // An address with no page gets 404.html and a real "not found" status, so search
+    // engines drop it. The portal and sign-in pages have files of their own (see
+    // prerender.plugin.ts).
+    "not_found_handling": "404-page"
   }
 }

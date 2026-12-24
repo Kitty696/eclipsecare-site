@@ -1,8 +1,6 @@
+# The sign-in, portal and admin pages are marked "noindex" in their own HTML. They are not
+# blocked here, because a blocked page can still be listed: Google never gets to read the tag.
 User-agent: *
-Disallow: /portal
-Disallow: /admin
-Disallow: /login
-Disallow: /signup
-Disallow: /analytics
+Allow: /
 
 Sitemap: https://eclipsecare.com.au/sitemap.xml
