@@ -23,6 +23,7 @@ export default function PageViewTracker() {
       import('../lib/analytics')
         .then(({ analytics }) => analytics.trackPageView({ page_path: pathname, page_title: document.title }))
         .catch(() => undefined);
+      import('../lib/visits').then(({ countVisit }) => countVisit()).catch(() => undefined);
     }, 300);
     return () => window.clearTimeout(timer);
   }, [pathname]);

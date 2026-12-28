@@ -32,6 +32,12 @@ Without them the public pages still work and forms offer email instead, but the 
 Cloudflare reads `public/_headers` (caching) and the redirects file that is written at build time
 from `src/config/redirects.ts` (old addresses).
 
+## Visit counting
+
+`src/lib/visits.ts` counts visits with PostHog. It runs only for visitors who chose "Allow counting",
+and only on the public pages. It sends page views and nothing else: no clicks, no form answers, no
+recordings, no cookies. Never use it in the portal or the admin area.
+
 ## Supabase
 
 The participant portal, the message forms and the cookie-consent log use Supabase. They need
