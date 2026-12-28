@@ -47,6 +47,9 @@ export default function CookieConsent() {
     }
     setShowBanner(false);
 
+    // Count the page they are on now. PageViewTracker counts the ones after it.
+    if (prefs.analytics) import('../lib/visits').then(({ countVisit }) => countVisit()).catch(() => undefined);
+
     // Then keep a record of the consent, without holding up the reader.
     try {
       const { supabase } = await import('../lib/supabase');
