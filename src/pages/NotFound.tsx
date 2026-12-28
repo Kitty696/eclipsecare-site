@@ -14,7 +14,7 @@ function NotFound() {
           {[
             { label: 'Home', to: '/' },
             { label: 'Our services', to: '/services' },
-            { label: 'How it works', to: '/getting-started' },
+            { label: 'NDIS guides', to: '/guides' },
             { label: 'Contact us', to: '/contact' },
           ].map((link) => (
             <li key={link.to}>

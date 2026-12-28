@@ -4,8 +4,12 @@ import PageHeader from '../components/PageHeader';
 import CalendlyButton from '../components/CalendlyButton';
 import ServiceIcon from '../components/ServiceIcon';
 import EnquiryForm from '../components/EnquiryForm';
+import Faq from '../components/Faq';
+import GuideCards from '../components/GuideCards';
+import Picture from '../components/Picture';
 import NotFound from './NotFound';
 import { servicePath, services } from '../data/services';
+import { guides } from '../data/guides';
 import { site } from '../config/site';
 import { needTone } from '../config/tones';
 
@@ -13,10 +17,11 @@ function ServicePage() {
   const { slug } = useParams();
   const service = services.find((item) => item.slug === slug);
 
-
   if (!service) return <NotFound />;
 
   const others = services.filter((item) => item.slug !== service.slug);
+
+  const related = guides.filter((item) => service.guides.includes(item.slug));
 
   return (
     <>
@@ -24,7 +29,13 @@ function ServicePage() {
 
       <div className="page-container grid gap-x-16 gap-y-12 py-14 lg:grid-cols-[1.25fr_0.75fr] lg:py-20">
         <div>
-          <section aria-labelledby="includes-heading">
+          <div className="max-w-measure space-y-5 text-lg leading-relaxed text-gray-800">
+            {service.about.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+
+          <section className="mt-14" aria-labelledby="includes-heading">
             <h2 id="includes-heading" className="section-heading">
               What this can include
             </h2>
@@ -62,15 +73,26 @@ function ServicePage() {
               in your service agreement.
             </p>
           </section>
+
+          <section className="mt-14" aria-labelledby="service-questions-heading">
+            <h2 id="service-questions-heading" className="section-heading mb-6">
+              Questions people ask
+            </h2>
+            <Faq items={service.questions} />
+          </section>
         </div>
 
         <aside className="self-start lg:sticky lg:top-28" aria-label={`Talk to us about ${service.title.toLowerCase()}`}>
+          <figure className="mb-6">
+            <Picture name={`service-${service.slug}`} alt={service.imageAlt} />
+            <figcaption className="mt-2 text-sm text-gray-600">Illustrative picture</figcaption>
+          </figure>
           <div className="rounded-xl border-t-[6px] border-tone-500 bg-primary-900 p-7 text-white">
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-accent-400">
               <ServiceIcon icon={service.icon} className="h-7 w-7" />
             </span>
             <h2 className="mt-5 text-2xl font-bold">Talk to us about this support</h2>
-            <p className="mt-2 text-primary-100">A first conversation is free, with no obligation.</p>
+            <p className="mt-2 text-primary-100">A first conversation is free, with no obligation. We work in {site.serviceArea}.</p>
             <div className="mt-6 flex flex-col gap-3">
               <CalendlyButton className="btn-accent">
                 <CalendarDays className="h-5 w-5" aria-hidden="true" />
@@ -107,6 +129,15 @@ function ServicePage() {
         </div>
       </section>
 
+      <section className="pt-14 lg:pt-20" aria-labelledby="guides-heading">
+        <div className="page-container">
+          <h2 id="guides-heading" className="section-heading mb-8">
+            Useful guides
+          </h2>
+          <GuideCards items={related} />
+        </div>
+      </section>
+
       <section className="py-14 lg:py-20" aria-labelledby="others-heading">
         <div className="page-container">
           <h2 id="others-heading" className="section-heading">
@@ -115,7 +146,7 @@ function ServicePage() {
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((item) => (
               <li key={item.slug} data-tone={needTone[item.need]}>
-                <Link to={servicePath(item.slug)} className="flex min-h-[4rem] items-center gap-3 rounded-lg border border-gray-200 p-4 font-semibold text-gray-900 transition-colors duration-150 hover:border-tone-600 hover:bg-tone-50">
+                <Link to={servicePath(item.slug)} className="lift flex min-h-[4rem] items-center gap-3 rounded-lg border border-gray-200 p-4 font-semibold text-gray-900 transition-colors duration-150 hover:border-tone-600 hover:bg-tone-50">
                   <span className="icon-chip h-10 w-10">
                     <ServiceIcon icon={item.icon} className="h-5 w-5" />
                   </span>

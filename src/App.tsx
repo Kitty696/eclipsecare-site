@@ -14,6 +14,8 @@ import { redirects } from './config/redirects';
 const publicPages = {
   Services: () => import('./pages/Services'),
   ServicePage: () => import('./pages/ServicePage'),
+  Guides: () => import('./pages/Guides'),
+  GuidePage: () => import('./pages/GuidePage'),
   GettingStarted: () => import('./pages/GettingStarted'),
   Referrals: () => import('./pages/Referrals'),
   About: () => import('./pages/About'),
@@ -30,6 +32,8 @@ const publicPages = {
 
 const Services = lazy(publicPages.Services);
 const ServicePage = lazy(publicPages.ServicePage);
+const Guides = lazy(publicPages.Guides);
+const GuidePage = lazy(publicPages.GuidePage);
 const GettingStarted = lazy(publicPages.GettingStarted);
 const Referrals = lazy(publicPages.Referrals);
 const About = lazy(publicPages.About);
@@ -78,6 +82,8 @@ function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/services" element={<Services />} />
             <Route path="/services/:slug" element={<ServicePage />} />
+            <Route path="/guides" element={<Guides />} />
+            <Route path="/guides/:slug" element={<GuidePage />} />
             <Route path="/getting-started" element={<GettingStarted />} />
             <Route path="/referrals" element={<Referrals />} />
             <Route path="/about" element={<About />} />
@@ -94,7 +100,6 @@ function App() {
             {redirects.map(([from, to]) => (
               <Route key={from} path={from} element={<Navigate to={to} replace />} />
             ))}
-            <Route path="/analytics" element={<Navigate to="/admin/analytics" replace />} />
 
             <Route path="*" element={<NotFound />} />
           </Route>

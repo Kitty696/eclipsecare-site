@@ -6,6 +6,7 @@
  * when the site is published.
  */
 import { services, servicePath } from '../data/services';
+import { guides, guidePath } from '../data/guides';
 import { site } from './site';
 import { needTone, type Tone } from './tones';
 
@@ -20,36 +21,46 @@ export interface PageMeta {
   module?: string;
   /** The page's topic colour (see src/config/tones.ts). Slate if left out. */
   tone?: Tone;
+  /** When the words were last checked, for pages that say so (YYYY-MM-DD). */
+  updated?: string;
 }
 
 type PageEntry = Omit<PageMeta, 'index'>;
 
 const publicPages: Record<string, PageEntry> = {
   '/': {
-    title: 'Eclipsecare | Registered NDIS provider, Sydney',
+    title: 'NDIS provider Sydney, Melbourne and QLD | Eclipsecare',
     description:
-      'Eclipsecare is a registered NDIS provider based in Pyrmont, Sydney. Personal care, help at home, community access, life skills and support coordination.',
+      'Registered NDIS provider for Sydney, Melbourne and Queensland. Personal care, help at home, community access and support coordination. Free first chat.',
     module: 'HomePage',
   },
   '/services': {
-    title: 'Our services | Eclipsecare',
+    title: 'NDIS services and supports we provide | Eclipsecare',
     description:
-      'The NDIS supports Eclipsecare is registered to provide: personal care, help at home, community access, transport, life skills and support coordination.',
+      'NDIS supports in Sydney, Melbourne and Queensland: personal care, help at home, community access, transport, shared living, life skills and coordination.',
     crumb: 'Our services',
     module: 'Services',
   },
   '/getting-started': {
-    title: 'How it works | Eclipsecare',
+    title: 'Start or switch NDIS providers | Eclipsecare',
     description:
       'How to start with Eclipsecare or switch from another NDIS provider: what happens, what to have ready and what a service agreement covers.',
     crumb: 'How it works',
     module: 'GettingStarted',
     tone: 'blue',
   },
-  '/referrals': {
-    title: 'Make a referral | Eclipsecare',
+  '/guides': {
+    title: 'NDIS guides in plain language | Eclipsecare',
     description:
-      'Refer an NDIS participant to Eclipsecare. For support coordinators, local area coordinators, plan managers, families and carers.',
+      'Plain-language NDIS guides: changes in 2026 and 2027, price limits, choosing or changing a provider, service agreements and managing your funding.',
+    crumb: 'NDIS guides',
+    module: 'Guides',
+    tone: 'blue',
+  },
+  '/referrals': {
+    title: 'NDIS referrals, taking new participants | Eclipsecare',
+    description:
+      'Refer an NDIS participant in Sydney, Melbourne or Queensland. Taking new participants of all ages up to 65. For coordinators, families and carers.',
     crumb: 'Make a referral',
     module: 'Referrals',
     tone: 'blue',
@@ -57,7 +68,7 @@ const publicPages: Record<string, PageEntry> = {
   '/about': {
     title: 'About Eclipsecare | Registered NDIS provider',
     description:
-      'Eclipsecare is a registered NDIS provider based in Pyrmont, Sydney, supporting people with disability at home and in the community.',
+      'Eclipsecare is a registered NDIS provider based in Sydney, supporting people with disability in Sydney, Melbourne and Queensland.',
     crumb: 'About',
     module: 'About',
     tone: 'blue',
@@ -70,7 +81,7 @@ const publicPages: Record<string, PageEntry> = {
     tone: 'blue',
   },
   '/your-rights': {
-    title: 'Your rights | Eclipsecare',
+    title: 'Your rights as an NDIS participant | Eclipsecare',
     description:
       'Your rights as an NDIS participant: respect, choice, safety, privacy, clear information, advocacy and the right to complain.',
     crumb: 'Your rights',
@@ -86,7 +97,7 @@ const publicPages: Record<string, PageEntry> = {
     tone: 'plum',
   },
   '/quality-and-safeguards': {
-    title: 'Quality and safeguards | Eclipsecare',
+    title: 'NDIS quality and safeguards | Eclipsecare',
     description:
       'How NDIS supports are kept safe: registration and audits, the NDIS Code of Conduct, worker screening, incident handling and privacy.',
     crumb: 'Quality and safeguards',
@@ -101,7 +112,7 @@ const publicPages: Record<string, PageEntry> = {
     tone: 'red',
   },
   '/easy-read': {
-    title: 'Easy Read | Eclipsecare',
+    title: 'Easy Read guide to our NDIS supports | Eclipsecare',
     description: 'An Easy Read guide to Eclipsecare: who we are, how we can help, your rights and how to contact us.',
     crumb: 'Easy Read',
     module: 'EasyRead',
@@ -130,7 +141,7 @@ const publicPages: Record<string, PageEntry> = {
 };
 
 /** Signed-in pages: they have a tab title but are kept out of search results. */
-const accountPages: Record<string, string> = {
+export const accountPages: Record<string, string> = {
   '/login': 'Sign in | Eclipsecare',
   '/signup': 'Create an account | Eclipsecare',
   '/forgot-password': 'Reset your password | Eclipsecare',
@@ -169,11 +180,24 @@ export function getPageMeta(pathname: string): PageMeta {
   const service = services.find((item) => servicePath(item.slug) === path);
   if (service) {
     return {
-      title: `${service.title} | Eclipsecare`,
-      description: `${service.intro} Eclipsecare, registered NDIS provider.`,
+      title: service.seoTitle,
+      description: service.seoDescription,
       crumb: service.title,
       module: 'ServicePage',
       tone: needTone[service.need],
+      index: true,
+    };
+  }
+
+  const guide = guides.find((item) => guidePath(item.slug) === path);
+  if (guide) {
+    return {
+      title: guide.seoTitle,
+      description: guide.description,
+      crumb: guide.title,
+      module: 'GuidePage',
+      tone: 'blue',
+      updated: guide.updated,
       index: true,
     };
   }
@@ -196,6 +220,7 @@ export const publicPaths: string[] = [
   '/services',
   ...services.map((item) => servicePath(item.slug)),
   ...Object.keys(publicPages).filter((path) => path !== '/' && path !== '/services'),
+  ...guides.map((item) => guidePath(item.slug)),
 ];
 
 /** Breadcrumb trail for search engines, e.g. Home > Our services > Personal care. */
@@ -204,6 +229,7 @@ export function breadcrumbs(pathname: string): { name: string; url: string }[] {
   if (path === '/') return [];
   const trail = [{ name: 'Home', url: canonicalUrl('/') }];
   if (path.startsWith('/services/')) trail.push({ name: 'Our services', url: canonicalUrl('/services') });
+  if (path.startsWith('/guides/')) trail.push({ name: 'NDIS guides', url: canonicalUrl('/guides') });
   const meta = getPageMeta(path);
   if (meta.crumb) trail.push({ name: meta.crumb, url: canonicalUrl(path) });
   return trail;
@@ -212,4 +238,49 @@ export function breadcrumbs(pathname: string): { name: string; url: string }[] {
 /** The topic colour of a page, for the page frame to apply. */
 export function pageTone(pathname: string): Tone {
   return getPageMeta(pathname).tone ?? 'slate';
+}
+
+/**
+ * Facts about one page in the form search engines read (schema.org).
+ * The business itself is described once, in index.html, and referred to by its "@id".
+ */
+export function structuredData(pathname: string): object[] {
+  const path = normalisePath(pathname);
+  const business = { '@id': `${site.url}/#business` };
+
+  const service = services.find((item) => servicePath(item.slug) === path);
+  if (service) {
+    return [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: service.title,
+        serviceType: service.registrationGroups.join('; '),
+        description: service.seoDescription,
+        url: canonicalUrl(path),
+        image: `${site.url}/images/service-${service.slug}.jpg`,
+        provider: business,
+      },
+    ];
+  }
+
+  const guide = guides.find((item) => guidePath(item.slug) === path);
+  if (guide) {
+    return [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: guide.title,
+        description: guide.description,
+        url: canonicalUrl(path),
+        image: `${site.url}/images/guides.jpg`,
+        dateModified: guide.updated,
+        inLanguage: 'en-AU',
+        author: business,
+        publisher: business,
+      },
+    ];
+  }
+
+  return [];
 }

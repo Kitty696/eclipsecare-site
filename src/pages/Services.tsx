@@ -11,7 +11,7 @@ function Services() {
   return (
     <>
       <PageHeader
-        title="Our services"
+        title="Our NDIS services"
         intro="These are the supports Eclipsecare is registered to provide. Choose one to see what it includes and how it is paid for."
       />
 
@@ -21,7 +21,7 @@ function Services() {
             <li key={service.slug} data-tone={needTone[service.need]}>
               <Link
                 to={servicePath(service.slug)}
-                className="group flex h-full flex-col rounded-xl border border-t-4 border-gray-200 border-t-tone-500 bg-white p-6 transition-colors duration-150 hover:border-tone-600 hover:bg-tone-50"
+                className="lift group flex h-full flex-col rounded-xl border border-t-4 border-gray-200 border-t-tone-500 bg-white p-6 transition-colors duration-150 hover:border-tone-600 hover:bg-tone-50"
               >
                 <span className="icon-chip h-14 w-14">
                   <ServiceIcon icon={service.icon} className="h-7 w-7" />
@@ -38,7 +38,7 @@ function Services() {
           <li>
             <Link
               to="/contact#message"
-              className="group flex h-full flex-col rounded-xl bg-primary-900 p-6 transition-colors duration-150 hover:bg-primary-800"
+              className="lift group flex h-full flex-col rounded-xl bg-primary-900 p-6 transition-colors duration-150 hover:bg-primary-800"
             >
               <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-accent-400">
                 <MessageSquareText className="h-7 w-7" aria-hidden="true" />
@@ -61,7 +61,7 @@ function Services() {
               What we do not provide
             </h2>
             <p className="mt-3 text-gray-800">
-              We do not provide therapy, plan management, specialist support coordination, equipment or home modifications. Your
+              We do not provide supported independent living (SIL), therapy, plan management, specialist support coordination, equipment or home modifications. Your
               support coordinator or local area coordinator can help you find a provider for those.
             </p>
           </section>

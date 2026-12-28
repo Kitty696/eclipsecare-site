@@ -5,6 +5,8 @@ import ServiceFinder from '../components/ServiceFinder';
 import Steps, { gettingStartedSteps } from '../components/Steps';
 import Faq, { commonQuestions } from '../components/Faq';
 import ContactBand from '../components/ContactBand';
+import GuideCards from '../components/GuideCards';
+import { guides } from '../data/guides';
 import { optional, site } from '../config/site';
 
 const safeguards = [
@@ -29,9 +31,9 @@ function HomePage() {
       <section className="overflow-hidden bg-primary-900 text-white">
         <div className="page-container grid items-center gap-10 py-10 sm:gap-12 sm:py-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:py-24">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 font-semibold text-primary-100">
-              <ShieldCheck className="h-5 w-5 text-accent-400" aria-hidden="true" />
-              Registered NDIS provider in Pyrmont, Sydney
+            <p className="inline-flex items-center gap-2.5 rounded-2xl bg-white/10 px-4 py-1.5 leading-snug sm:rounded-full font-semibold text-primary-100">
+              <ShieldCheck className="h-5 w-5 flex-shrink-0 text-accent-400" aria-hidden="true" />
+              Registered NDIS provider for {site.serviceArea}
             </p>
             <h1 className="mt-5 text-[2.4rem] font-bold leading-[1.08] sm:mt-6 sm:text-6xl lg:text-[4.1rem]">
               Disability support that fits around your life
@@ -60,8 +62,8 @@ function HomePage() {
 
           {/* The eclipse: a photograph partly ringed by a crescent, echoing the logo. */}
           <div className="relative mx-auto aspect-square w-full max-w-[19rem] sm:max-w-[26rem] lg:max-w-none" aria-hidden="true">
-            <div className="absolute inset-[6%] -translate-x-[7%] -translate-y-[5%] rounded-full bg-primary-200" />
-            <div className="absolute inset-[2%] translate-x-[4%] translate-y-[3%] rounded-full border-2 border-accent-400" />
+            <div className="absolute inset-[6%] -translate-x-[7%] -translate-y-[5%] rounded-full bg-primary-200 eclipse-disc" />
+            <div className="absolute inset-[2%] translate-x-[4%] translate-y-[3%] rounded-full border-2 border-accent-400 eclipse-ring" />
             <picture>
               <source srcSet="/images/home-support.avif" type="image/avif" />
               <source srcSet="/images/home-support.webp" type="image/webp" />
@@ -241,6 +243,24 @@ function HomePage() {
           </div>
         </section>
       )}
+
+      {/* Guides */}
+      <section data-tone="blue" className="py-16 lg:py-24" aria-labelledby="guides-heading">
+        <div className="page-container">
+          <h2 id="guides-heading" className="section-heading">
+            NDIS guides in plain language
+          </h2>
+          <p className="section-intro">What is changing, what things cost and how to choose who supports you.</p>
+          <div className="mt-10">
+            <GuideCards items={guides.slice(0, 3)} />
+          </div>
+          <p className="mt-8">
+            <Link to="/guides" className="link">
+              See all the guides
+            </Link>
+          </p>
+        </div>
+      </section>
 
       {/* Questions */}
       <section className="bg-gray-50 py-16 lg:py-24" aria-labelledby="questions-heading">

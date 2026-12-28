@@ -19,7 +19,7 @@ function About() {
     <>
       <PageHeader
         title="About Eclipsecare"
-        intro="Eclipsecare is a registered NDIS provider based in Pyrmont, Sydney. We support people with disability to live the way they choose, at home and in the community."
+        intro="Eclipsecare is a registered NDIS provider based in Pyrmont, Sydney. We support people with disability in Sydney, Melbourne and Queensland to live the way they choose, at home and in the community."
       />
 
       <div className="page-container py-14 lg:py-20">
@@ -76,7 +76,7 @@ function About() {
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {services.map((service) => (
               <li key={service.slug} data-tone={needTone[service.need]}>
-                <Link to={servicePath(service.slug)} className="flex min-h-[4rem] items-center gap-3 rounded-lg border border-gray-200 p-4 font-semibold text-gray-900 transition-colors duration-150 hover:border-tone-600 hover:bg-tone-50">
+                <Link to={servicePath(service.slug)} className="lift flex min-h-[4rem] items-center gap-3 rounded-lg border border-gray-200 p-4 font-semibold text-gray-900 transition-colors duration-150 hover:border-tone-600 hover:bg-tone-50">
                   <span className="icon-chip h-10 w-10">
                     <ServiceIcon icon={service.icon} className="h-5 w-5" />
                   </span>
@@ -85,7 +85,7 @@ function About() {
               </li>
             ))}
             <li>
-              <Link to="/services" className="flex min-h-[4rem] items-center justify-between gap-3 rounded-lg bg-tone-50 p-4 font-semibold text-tone-700 transition-colors duration-150 hover:bg-tone-100">
+              <Link to="/services" className="lift flex min-h-[4rem] items-center justify-between gap-3 rounded-lg bg-tone-50 p-4 font-semibold text-tone-700 transition-colors duration-150 hover:bg-tone-100">
                 Compare all services
                 <ArrowRight className="h-5 w-5 flex-shrink-0" aria-hidden="true" />
               </Link>

@@ -35,7 +35,7 @@ function AccessibilityPage() {
             <li>Text can be enlarged in your browser without anything being cut off.</li>
             <li>Buttons and form fields are large enough to tap easily.</li>
             <li>Forms tell you plainly what needs fixing, and never time out.</li>
-            <li>Movement on the page is kept small, and is switched off if your device asks for reduced motion.</li>
+            <li>Movement on the page is small and plays once. It is switched off if your device asks for reduced motion, or if you choose “Less movement” in our accessibility menu.</li>
             <li>The typeface, Lexend, was designed to make reading easier.</li>
           </ul>
           <p>

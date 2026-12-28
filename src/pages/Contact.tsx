@@ -84,6 +84,10 @@ function Contact() {
                 </dd>
               </div>
               <div>
+                <dt>Where we work</dt>
+                <dd>{site.serviceArea}</dd>
+              </div>
+              <div>
                 <dt>Hours</dt>
                 <dd>
                   <ul className="space-y-1">

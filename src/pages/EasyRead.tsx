@@ -7,6 +7,7 @@ import {
   HeartHandshake,
   Lock,
   Mail,
+  MapPin,
   MessageCircle,
   MessagesSquare,
   Phone,
@@ -32,6 +33,7 @@ const easyServices: Record<string, string> = {
   'household-tasks': 'Help with cleaning, washing and cooking.',
   'community-participation': 'Help to see friends and do things you like.',
   transport: 'Help to get to places.',
+  'shared-living-and-short-stays': 'Help when you live with other people, or stay away from home for a short time.',
   'life-skills': 'Help to learn new things, like cooking and using money.',
   'support-coordination': 'Help to understand your NDIS plan and find services.',
 };
@@ -84,6 +86,11 @@ function EasyRead() {
             <Row icon={BadgeCheck}>
               <p>We are a registered NDIS provider.</p>
               <p>This means we must follow the rules of the NDIS Commission.</p>
+            </Row>
+            <Row icon={MapPin}>
+              <p>We work in {site.serviceArea}.</p>
+              <p>We support people of all ages, up to 65.</p>
+              <p>You can ask to start with us now.</p>
             </Row>
           </Section>
 

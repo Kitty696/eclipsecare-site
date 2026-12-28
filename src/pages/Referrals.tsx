@@ -18,7 +18,7 @@ const glance: { label: string; value: React.ReactNode }[] = [
     label: 'Supports',
     value: (
       <>
-        Personal care, household tasks, community access, transport, life skills and support
+        Personal care, household tasks, community access, transport, shared living, life skills and support
         coordination.{' '}
         <Link to="/services" className="link">
           See details

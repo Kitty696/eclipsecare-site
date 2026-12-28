@@ -4,6 +4,7 @@ import MainNav from './MainNav';
 import Footer from './Footer';
 import MobileActionBar from './MobileActionBar';
 import PageErrorBoundary from './PageErrorBoundary';
+import Reveal from './Reveal';
 import { applyPageMeta } from '../lib/meta';
 import { pageTone } from '../config/pages';
 
@@ -31,6 +32,8 @@ export default function Layout() {
         <PageErrorBoundary>
           <Suspense fallback={<div className="min-h-[60vh]" role="status" aria-label="Loading page" />}>
             <Outlet />
+            {/* Inside Suspense so it starts once the page itself has arrived. */}
+            <Reveal />
           </Suspense>
         </PageErrorBoundary>
       </main>
