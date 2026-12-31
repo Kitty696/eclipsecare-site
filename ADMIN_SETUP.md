@@ -74,7 +74,8 @@ Keep the list short. An admin can read every participant's details, requests and
   themselves, or staff do it in the Supabase dashboard.
 - Anyone can create a portal account. An account sees only its own information, and new accounts
   show up under Participants.
-- It does not send emails or text messages. Check Website enquiries and Requests regularly.
+- It does not reply to people for you. New messages and portal requests email support@eclipsecare.com.au
+  without the details, so sign in to read them. Still check both lists regularly in case an alert is missed.
 
 ## If something does not work
 

@@ -46,7 +46,8 @@ Supabase: they still load if it is unavailable, and a form that cannot save offe
 
 The database is one Supabase project of its own (`eclipsecare`, Sydney region). Everything in it
 is created by a single script, `supabase/migrations/20261207120000_eclipsecare_database.sql`,
-pasted into the Supabase SQL Editor. `ADMIN_SETUP.md` has the steps, how to make an account an
+pasted into the Supabase SQL Editor. The email alerts are a second, separate script (see
+"Messages from the website"). `ADMIN_SETUP.md` has the steps, how to make an account an
 admin, and the sign-in and email settings the portal relies on.
 
 The script gives the website the least access that still works: a visitor who is not signed in
@@ -131,6 +132,12 @@ unused files out of it.
 
 The message, referral and feedback forms save to the `enquiries` table in Supabase. Messages show up in the admin area
 under "Website enquiries". Anyone can send a message; only admins can read them.
+
+Each new message, and each request sent from the portal, also emails support@eclipsecare.com.au. The
+email gives the type and the supports picked, with a link to the admin area. It leaves out names, contact
+details and the message itself, because those can include health information. The database asks an
+n8n workflow, "Eclipsecare - Website enquiry alerts", to send it. The setup is in
+`supabase/migrations/20270101090000_enquiry_email_alerts.sql`. If an alert fails, the message is still saved.
 
 If saving fails, the visitor is shown their message ready to send by email instead, so an
 enquiry is never silently lost.
