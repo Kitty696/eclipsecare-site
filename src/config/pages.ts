@@ -32,7 +32,7 @@ const publicPages: Record<string, PageEntry> = {
     module: 'HomePage',
   },
   '/services': {
-    title: 'Our services | Eclipsecare',
+    title: 'NDIS services in Sydney | Eclipsecare',
     description:
       'The NDIS supports Eclipsecare is registered to provide: personal care, help at home, community access, transport, life skills and support coordination.',
     crumb: 'Our services',
@@ -169,7 +169,7 @@ export function getPageMeta(pathname: string): PageMeta {
   const service = services.find((item) => servicePath(item.slug) === path);
   if (service) {
     return {
-      title: `${service.title} | Eclipsecare`,
+      title: `${service.title} | NDIS Sydney | Eclipsecare`,
       description: `${service.intro} Eclipsecare, registered NDIS provider.`,
       crumb: service.title,
       module: 'ServicePage',
