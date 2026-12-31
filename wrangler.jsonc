@@ -3,6 +3,9 @@
 {
   "name": "eclipsecare-site",
   "compatibility_date": "2026-12-01",
+  // Lets Cloudflare build a preview link for each branch. Without this block the
+  // preview build stops with an error. It does not affect the live site.
+  "previews": {},
   // Build the site before each publish.
   "build": { "command": "npm run build" },
   "assets": {
