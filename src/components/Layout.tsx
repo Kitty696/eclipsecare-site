@@ -2,6 +2,7 @@ import { Suspense, useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import MainNav from './MainNav';
 import Footer from './Footer';
+import GuidedChat from './GuidedChat';
 import MobileActionBar from './MobileActionBar';
 import PageErrorBoundary from './PageErrorBoundary';
 import { applyPageMeta } from '../lib/meta';
@@ -36,6 +37,7 @@ export default function Layout() {
       </main>
       <Footer />
       <MobileActionBar />
+      <GuidedChat />
     </div>
   );
 }

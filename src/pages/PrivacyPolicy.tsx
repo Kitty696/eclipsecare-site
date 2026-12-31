@@ -35,7 +35,7 @@ function PrivacyPolicy() {
           </p>
           <h3>If you use this website</h3>
           <p>
-            Messages you send through our forms, bookings you make through our booking calendar, and your account details if you
+            Messages you send through our forms or the chat (which gives set answers and is not a person), bookings you make through our booking calendar, and your account details if you
             use the participant portal. With your permission, we also count visits to pages so we can improve the site. One of
             the tools we use for this, PostHog, stores its records in the United States. It is told which public pages were
             opened, the site you came from and your type of device. It does not get your name, anything you type or
