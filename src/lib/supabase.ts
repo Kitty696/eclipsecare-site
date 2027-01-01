@@ -1,11 +1,10 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
-if (!supabaseUrl || !supabaseAnonKey) {
-  throw new Error('Missing Supabase environment variables');
-}
+// The database on Evan's own server (see server/ and the README). Both values are public: the key
+// only lets a browser ask, and the database's own rules decide what each person can see.
+const supabaseUrl = 'https://eclipsecare.srv2284570.hstgr.cloud';
+const supabaseAnonKey =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzk4ODMyMzgyLCJleHAiOjIxMTQxOTIzODJ9.1B5tojxjQkdXNF9pxDmzWmFS6B0RpjExTT17IRRaPG8';
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 

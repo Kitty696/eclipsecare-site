@@ -5,19 +5,21 @@ participants' requests, and see participants' details and documents.
 
 ## 1. Set up the database (once)
 
-The website uses its own Supabase project, called `eclipsecare`, in the Sydney region.
+The database runs on Evan's own server, in `/docker/eclipsecare-db`. `server/setup.sh` creates it:
+every table, the rules for who can see what, and the private storage for uploaded documents. It is
+safe to run again, which is also how to put the rules back if one is ever changed by mistake.
 
-In the Supabase dashboard open **SQL Editor**, paste the whole of
-`supabase/migrations/20261207120000_eclipsecare_database.sql` and press **Run**. It creates every
-table the website uses, the rules for who can see what, and the private storage for uploaded
-documents. It is safe to run again, and running it again is also how to put the rules back if
-one is ever changed by mistake.
+To run a database command, sign in to the server and open it with:
+
+```
+cd /docker/eclipsecare-db && docker compose exec db psql -U postgres
+```
 
 ## 2. Make an account an admin
 
 1. Create the account on the website at `/signup` with a strong password that is not used
    anywhere else. Confirm the email if asked, then sign in once.
-2. In the Supabase **SQL Editor** run this, with the account's email address:
+2. In the database (see step 1) run this, with the account's email address:
 
    ```sql
    UPDATE public.profiles
@@ -27,7 +29,7 @@ one is ever changed by mistake.
 
 3. Sign out of the website and back in. "Go to admin" now shows in the portal.
 
-Admin rights can only be given this way, from the Supabase dashboard. The website cannot grant
+Admin rights can only be given this way, on the server. The website cannot grant
 them, to anyone. To take them away, run the same thing with `is_admin = false, role = 'participant'`.
 
 To see who is an admin:
@@ -52,29 +54,23 @@ Keep the list short. An admin can read every participant's details, requests and
 | Agreements | Which of the four agreements and policies each participant has confirmed, and when |
 | Website visits | Page views from visitors who allowed counting in the cookie notice |
 
-## 4. Supabase settings the portal relies on
+## 4. Sending confirmation and password emails
 
-- **Authentication → URL Configuration.** Site URL: `https://eclipsecare.com.au`. Under Redirect
-  URLs add `https://eclipsecare.com.au/reset-password` and `https://eclipsecare.com.au/portal`.
-  Without the first, the link in a "forgotten password" email will not open the right page.
-- **Authentication → Emails → SMTP settings.** Supabase's built-in email sender only delivers to
-  the people who can sign in to the Supabase dashboard, and only a couple of messages an hour.
-  Until a real sender is connected here (for example the Google Workspace mailbox, or a service
-  such as Resend), participants will not receive the "confirm your email" or "reset your
-  password" messages, so they cannot finish creating an account.
-- **Email confirmation** can be on or off. With it on, a new person is told to check their email
-  before they can sign in. Leave it on once a sender is connected.
-- The website needs `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` set where it is built
-  (see the README).
+A new person must confirm their email before they can sign in, and a forgotten password is reset by
+email. No mailbox is connected yet, so both show an error instead of sending. To connect one, fill in
+`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` in `/docker/eclipsecare-db/.env` on the
+server, then run `docker compose up -d auth` there. For a Google Workspace mailbox the host is
+`smtp.gmail.com`, the port is `587` and the password is an app password.
 
 ## What it does not do
 
 - It does not keep a log of what admins look at or change.
 - Admins cannot edit a participant's details or upload a file for them. Participants do that
-  themselves, or staff do it in the Supabase dashboard.
+  themselves, or staff do it in the database.
 - Anyone can create a portal account. An account sees only its own information, and new accounts
   show up under Participants.
-- It does not send emails or text messages. Check Website enquiries and Requests regularly.
+- It does not reply to people for you. New messages and portal requests email support@eclipsecare.com.au
+  without the details, so sign in to read them. Still check both lists regularly in case an alert is missed.
 
 ## If something does not work
 

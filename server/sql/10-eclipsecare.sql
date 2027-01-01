@@ -1,8 +1,8 @@
 /*
   # Eclipsecare database
 
-  Everything the website needs, for a new, empty Supabase project.
-  Paste the whole file into the Supabase SQL Editor and press Run.
+  Everything the website needs, for a new, empty database.
+  server/setup.sh runs it. It is safe to run again.
   Safe to run more than once.
 
   ## What it creates
@@ -30,7 +30,7 @@
       tables, update their own profile, and delete their own documents and files.
     - An admin can see everything, and can change the status of an enquiry or a
       support request.
-    - Admins are made in the Supabase dashboard only. The website cannot grant
+    - Admins are made on the server only. The website cannot grant
       admin rights: the `is_admin` and `role` fields are not writable through
       it, and a trigger keeps them unchanged as a second line of defence.
 */
