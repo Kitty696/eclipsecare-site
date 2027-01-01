@@ -23,11 +23,10 @@ It can be set up in Cloudflare either way, and `wrangler.jsonc` and the settings
 | Build command | `npm run build` | `npm run build` |
 | Deploy command | `npx wrangler deploy` | (none) |
 | Build output directory | (read from `wrangler.jsonc`) | `dist` |
-| Build variables | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | the same |
+| Build variables | (none needed) | (none needed) |
 
-The two variables are read when the site is built, so after changing them, run the build again.
-Without them the public pages still work and forms offer email instead, but the portal shows a
-"did not load" message.
+The database's address and its public key are in `src/lib/supabase.ts`. The key only lets a browser
+knock on the door: what each person can see is decided by the database's own rules.
 
 Cloudflare reads `public/_headers` (caching) and the redirects file that is written at build time
 from `src/config/redirects.ts` (old addresses).
@@ -38,22 +37,30 @@ from `src/config/redirects.ts` (old addresses).
 and only on the public pages. It sends page views and nothing else: no clicks, no form answers, no
 recordings, no cookies. Never use it in the portal or the admin area.
 
-## Supabase
+## The database
 
-The participant portal, the message forms and the cookie-consent log use Supabase. They need
-`VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to be set. The public pages do not depend on
-Supabase: they still load if it is unavailable, and a form that cannot save offers email instead.
+The participant portal, the message forms and the cookie-consent log use a database on Evan's own
+server, in Malaysia. It moved there from Supabase in January 2027. The public pages do not depend on
+it: they still load if it is unavailable, and a form that cannot save offers email instead.
 
-The database is one Supabase project of its own (`eclipsecare`, Sydney region). Everything in it
-is created by a single script, `supabase/migrations/20261207120000_eclipsecare_database.sql`,
-pasted into the Supabase SQL Editor. The email alerts are a second, separate script (see
-"Messages from the website"). `ADMIN_SETUP.md` has the steps, how to make an account an
-admin, and the sign-in and email settings the portal relies on.
+It is made of a few of Supabase's open-source parts (sign-in, file storage) on a normal Postgres
+database, so the website still talks to it with `@supabase/supabase-js`. Everything is in `server/`:
 
-The script gives the website the least access that still works: a visitor who is not signed in
+| File | What it does |
+| --- | --- |
+| `docker-compose.yml`, `gateway.conf` | The parts, their memory limits, and the front door that only lets this website in |
+| `setup.sh` | Sets it all up. Safe to run again: it keeps passwords and data |
+| `sql/10-eclipsecare.sql` | Every table and the rules for who can see what |
+| `sql/20-alerts.sql`, `send-alerts.sh` | The email alerts (see "Messages from the website") |
+| `test.sh`, `test.mjs` | Checks who can reach what, with made-up people who are then removed |
+
+On the server it lives in `/docker/eclipsecare-db`. Its passwords are only in the `.env` file there.
+This repository is public, so never add them here. It is in the server's nightly backup.
+
+The rules give the website the least access that still works: a visitor who is not signed in
 can only add rows (a message, a cookie choice, a page view), a participant can reach only their
 own rows, and nothing can be read without signing in. If the site needs a new table or column,
-add it to that script together with its rule and its permission, then run the script again.
+add it to `sql/10-eclipsecare.sql` together with its rule and its permission, then run `setup.sh` again.
 
 ## The portal and admin area
 
@@ -63,7 +70,7 @@ code is downloaded by ordinary visitors.
 
 - A participant sees only their own documents, requests, confirmations and details. That is
   enforced by the database's access rules, not by the pages.
-- Admin rights are given in the Supabase dashboard only. The website cannot grant them.
+- Admin rights are given on the server only. The website cannot grant them.
 - Uploaded files live in a private storage bucket, in a folder per person, and are opened through
   links that last one minute.
 - `CUSTOMER_PORTAL_GUIDE.md` describes the portal for participants.
@@ -130,14 +137,14 @@ unused files out of it.
 
 ## Messages from the website
 
-The message, referral and feedback forms save to the `enquiries` table in Supabase. Messages show up in the admin area
+The message, referral and feedback forms save to the `enquiries` table in the database. Messages show up in the admin area
 under "Website enquiries". Anyone can send a message; only admins can read them.
 
 Each new message, and each request sent from the portal, also emails support@eclipsecare.com.au. The
 email gives the type and the supports picked, with a link to the admin area. It leaves out names, contact
-details and the message itself, because those can include health information. The database asks an
-n8n workflow, "Eclipsecare - Website enquiry alerts", to send it. The setup is in
-`supabase/migrations/20270101090000_enquiry_email_alerts.sql`. If an alert fails, the message is still saved.
+details and the message itself, because those can include health information. The database queues the
+alert and an n8n workflow, "Eclipsecare - Website enquiry alerts", sends it. If n8n is down, the alert
+waits and is tried again. If an alert fails, the message is still saved.
 
 If saving fails, the visitor is shown their message ready to send by email instead, so an
 enquiry is never silently lost.
